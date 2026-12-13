@@ -1,25 +1,21 @@
 {
-  "name": "দোকানদার প্রো",
-  "short_name": "দোকানদার প্রো",
-  "description": "ইলেকট্রিক ও কাপড়ের দোকানের সম্পূর্ণ অফলাইন হিসাব",
+  "name": "MS কমিউনিকেশন — Offline Shop Manager",
+  "short_name": "MS Communication",
+  "description": "100% Offline Dual-Shop Inventory, Billing, Due Ledger & WhatsApp Catalog App",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f1f5f9",
-  "theme_color": "#1d4ed8",
+  "background_color": "#0f294a",
+  "theme_color": "#0f294a",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "icon-electric.png",
+      "sizes": "220x220",
+      "type": "image/png"
     },
     {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "icon-clothing.png",
+      "sizes": "220x220",
+      "type": "image/png"
     }
   ]
 }
