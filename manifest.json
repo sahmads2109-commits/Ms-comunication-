@@ -1,11 +1,11 @@
 {
-  "name": "MS কমিউনিকেশন — Offline Shop Manager",
-  "short_name": "MS Communication",
-  "description": "100% Offline Dual-Shop Inventory, Billing, Due Ledger & WhatsApp Catalog App",
+  "name": "MS কমিউনিকেশন v2.0 | MS Communication",
+  "short_name": "MS Comm v2",
+  "version": "2.0",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f294a",
-  "theme_color": "#0f294a",
+  "background_color": "#f1f5f9",
+  "theme_color": "#172554",
   "icons": [
     {
       "src": "icon-electric.png",
