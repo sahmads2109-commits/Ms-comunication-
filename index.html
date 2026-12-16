@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MS কমিউনিকেশন | MS Communication v2.0 — Offline Shop Manager</title>
-<meta name="theme-color" content="#1e3a8a" id="metaThemeColor">
+<title>MS কমিউনিকেশন | MS Communication v2.1 — Multi-Shop Offline Manager</title>
+<meta name="theme-color" content="#172554" id="metaThemeColor">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-electric.png">
 <style>
 :root {
+  color-scheme: light;
   --font-sans: "Hind Siliguri", "Noto Sans Bengali", "Kohinoor Bangla", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Clean Modern Light Palette */
@@ -50,7 +51,17 @@
   --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
 }
 
-/* Shop 2: Clothing Shop (Rich Royal Plum + Rose Pink) */
+/* Shop 2: Mobile Shop (Deep Indigo + Electric Cyan) */
+body.shop-mobile {
+  --primary: #1e1b4b;
+  --primary-2: #0284c7;
+  --header-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0284c7 100%);
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --accent-text: #0369a1;
+}
+
+/* Shop 3: Clothing Shop (Rich Royal Plum + Rose Pink) */
 body.shop-clothing {
   --primary: #4a044e;
   --primary-2: #a21caf;
@@ -60,7 +71,7 @@ body.shop-clothing {
   --accent-text: #9d174d;
 }
 
-/* Shop 3: Both Shops Combined (Fresh Deep Teal + Emerald) */
+/* Shop 4: All 3 Shops Combined (Fresh Deep Teal + Emerald) */
 body.shop-all {
   --primary: #064e3b;
   --primary-2: #0d9488;
@@ -72,6 +83,7 @@ body.shop-all {
 
 /* Comfortable Soft-Charcoal Dark Mode — Zero White Spots */
 html.dark-root, body.dark {
+  color-scheme: dark;
   --bg: #0f172a;
   --surface: #1e293b;
   --surface-2: #273549;
@@ -102,6 +114,10 @@ html.dark-root, body.dark {
   --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
+body.dark.shop-mobile {
+  --accent-soft: rgba(56, 189, 248, 0.18);
+  --accent-text: #7dd3fc;
+}
 body.dark.shop-clothing {
   --accent-soft: rgba(236, 72, 153, 0.18);
   --accent-text: #f9a8d4;
@@ -141,7 +157,7 @@ img { max-width: 100%; height: auto; display: block; }
   transition: background 0.25s ease;
 }
 .header-inner {
-  max-width: 1120px; margin: 0 auto;
+  max-width: 1140px; margin: 0 auto;
   padding: 11px 14px 13px;
 }
 .header-top {
@@ -165,8 +181,8 @@ img { max-width: 100%; height: auto; display: block; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .ver-pill {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   color: #ffffff; font-size: 10.5px; font-weight: 800;
   padding: 1px 7px; border-radius: 999px; letter-spacing: 0.4px;
 }
@@ -200,33 +216,36 @@ img { max-width: 100%; height: auto; display: block; }
 .hdr-btn.backup-highlight:hover { background: #34d399; }
 .hdr-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-/* 3-Shop Segmented Switcher */
+/* 4-Shop Segmented Switcher */
 .shop-switcher {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 6px; margin-top: 11px;
-  background: rgba(0, 0, 0, 0.2); padding: 4px; border-radius: 12px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 5px; margin-top: 11px;
+  background: rgba(0, 0, 0, 0.22); padding: 4px; border-radius: 12px;
+}
+@media (max-width: 520px) {
+  .shop-switcher { grid-template-columns: repeat(2, 1fr); }
 }
 .shop-pill {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 8px; border-radius: 9px;
-  color: rgba(255, 255, 255, 0.88); font-weight: 700; font-size: 13px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px 6px; border-radius: 9px;
+  color: rgba(255, 255, 255, 0.9); font-weight: 700; font-size: 12.5px;
   transition: all 0.16s ease; text-align: center;
 }
-.shop-pill:hover { background: rgba(255, 255, 255, 0.1); }
+.shop-pill:hover { background: rgba(255, 255, 255, 0.12); }
 .shop-pill.active {
   background: var(--pill-active-bg);
   color: var(--pill-active-text);
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* Main Container — Full Viewport Background */
+/* Main Container */
 .main-wrap {
-  max-width: 1120px;
-  min-height: calc(100vh - 130px);
-  min-height: calc(100dvh - 130px);
+  max-width: 1140px;
+  min-height: calc(100vh - 135px);
+  min-height: calc(100dvh - 135px);
   margin: 0 auto;
-  padding: 15px 14px 96px;
+  padding: 15px 14px 98px;
 }
 .view-section { display: none; }
 .view-section.active { display: block; animation: fadeIn 0.2s ease; }
@@ -264,7 +283,15 @@ img { max-width: 100%; height: auto; display: block; }
 .kpi-val { font-size: 21px; font-weight: 800; margin-top: 4px; }
 .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-/* 6 Big Modern Home Tiles (Upgraded from v1 Design) */
+/* Mobile Desk Quick Banner */
+.mobile-desk-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #0284c7 100%);
+  color: #ffffff; border-radius: 16px; padding: 14px 16px;
+  margin-bottom: 14px; box-shadow: var(--shadow-lg); flex-wrap: wrap;
+}
+
+/* 6 Big Modern Home Buttons */
 .home-grid-6 {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
   margin-bottom: 14px;
@@ -442,7 +469,7 @@ table.data-table th { background: var(--surface-2); font-weight: 800; color: var
   background: var(--surface); border-top: 1px solid var(--border);
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
 }
-.bottom-nav-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.bottom-nav-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
 .nav-item {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; padding: 9px 4px; font-size: 11px; font-weight: 700;
@@ -468,7 +495,7 @@ body.dark .nav-item.active { color: var(--info); }
 .modal-card {
   background: var(--surface); color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 18px; width: 100%; max-width: 560px;
+  border-radius: 18px; width: 100%; max-width: 580px;
   max-height: 90vh; overflow-y: auto; padding: 18px;
   box-shadow: var(--shadow-lg);
 }
@@ -523,7 +550,7 @@ body.dark .nav-item.active { color: var(--info); }
 <!-- PIN Lock Screen -->
 <div id="pinOverlay" class="pin-overlay">
   <img id="pinLogo" src="" alt="MS Communication" style="width:84px;height:84px;border-radius:50%;border:3px solid #fbbf24;margin-bottom:10px;">
-  <div style="font-size:20px;font-weight:800;"><span data-i18n="appName">MS কমিউনিকেশন</span> <span class="ver-pill">v2.0</span></div>
+  <div style="font-size:20px;font-weight:800;"><span data-i18n="appName">MS কমিউনিকেশন</span> <span class="ver-pill">v2.1</span></div>
   <div style="font-size:13px;opacity:0.9;margin-top:3px;" data-i18n="enterPin">মালিকের ৪ সংখ্যার পিন দিন (ডিফল্ট: 1234)</div>
   <div class="pin-dots" id="pinDots">
     <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
@@ -541,7 +568,7 @@ body.dark .nav-item.active { color: var(--info); }
         <div style="min-width:0;">
           <div class="brand-title-row">
             <div class="brand-title" id="headerShopName">MS কমিউনিকেশন</div>
-            <span class="ver-pill" id="appVersionBadge">v2.0</span>
+            <span class="ver-pill" id="appVersionBadge">v2.1</span>
           </div>
           <div class="brand-sub">
             <span id="headerProp">প্রোঃ মিজানুর রহমান</span>
@@ -570,11 +597,12 @@ body.dark .nav-item.active { color: var(--info); }
       </div>
     </div>
 
-    <!-- 3 Distinct Shop Themes -->
+    <!-- 4-Column Shop Switcher -->
     <div class="shop-switcher">
       <button class="shop-pill active" data-shop="electric" id="swElectric">⚡ <span data-i18n="shopElectric">ইলেকট্রিক শপ</span></button>
+      <button class="shop-pill" data-shop="mobile" id="swMobile">📱 <span data-i18n="shopMobile">মোবাইল শপ</span></button>
       <button class="shop-pill" data-shop="clothing" id="swClothing">👕 <span data-i18n="shopClothing">জামাকাপড় শপ</span></button>
-      <button class="shop-pill" data-shop="all" id="swAll">📊 <span data-i18n="shopAll">দুই দোকান</span></button>
+      <button class="shop-pill" data-shop="all" id="swAll">📊 <span data-i18n="shopAll">সব দোকান</span></button>
     </div>
   </div>
 </header>
@@ -583,6 +611,9 @@ body.dark .nav-item.active { color: var(--info); }
   <!-- 1. HOME VIEW -->
   <section id="view-home" class="view-section active">
     <div id="homeAlertSlot"></div>
+
+    <!-- Special Mobile Repair, Recharge & Exchange Desk Shortcut (Shown on Mobile Shop & All Shops) -->
+    <div id="homeMobileDeskSlot"></div>
 
     <div class="kpi-grid" id="homeKpis"></div>
 
@@ -600,7 +631,7 @@ body.dark .nav-item.active { color: var(--info); }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         </div>
         <span data-i18n="navInventory">মালের তালিকা</span>
-        <span class="tile-sub" data-i18n="subInventory">স্টক ও বারকোড</span>
+        <span class="tile-sub" data-i18n="subInventory">স্টক, IMEI ও বারকোড</span>
       </button>
       <button class="big-tile t-due" data-nav="dues">
         <div class="tile-icon">
@@ -652,7 +683,7 @@ body.dark .nav-item.active { color: var(--info); }
         <div class="sec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v6"/><path d="M9 12l3 3 3-3"/></svg></div>
         <div>
           <div data-i18n="navSettings">ব্যাকআপ, সেটিংস ও গাইড</div>
-          <div style="font-size:12px;color:var(--text-muted);font-weight:500;" data-i18n="subSettings">রিস্টোর, পিন, লোগো, v2.0</div>
+          <div style="font-size:12px;color:var(--text-muted);font-weight:500;" data-i18n="subSettings">রিস্টোর, পিন, লোগো, v2.1</div>
         </div>
       </button>
     </div>
@@ -683,18 +714,26 @@ body.dark .nav-item.active { color: var(--info); }
         <span data-i18n="navInventory">মালের তালিকা</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="btn btn-outline btn-sm" id="btnPrintStickers">🏷️ <span data-i18n="printTags">প্রাইস ট্যাগ</span></button>
-          <button class="btn btn-outline btn-sm" id="btnScanBarcode">📷 <span data-i18n="scanBarcode">বারকোড স্ক্যান</span></button>
+          <button class="btn btn-outline btn-sm" id="btnScanBarcode">📷 <span data-i18n="scanBarcode">বারকোড / IMEI</span></button>
           <button class="btn btn-primary btn-sm" id="btnAddProduct">+ <span data-i18n="addProduct">নতুন মাল যোগ</span></button>
         </div>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-        <input type="text" id="invSearch" class="input" style="flex:1;min-width:200px;" data-i18n-ph="searchProdPh" placeholder="মালের নাম, মডেল বা বারকোড লিখুন...">
+        <input type="text" id="invSearch" class="input" style="flex:1;min-width:200px;" data-i18n-ph="searchProdPh" placeholder="মালের নাম, মডেল, IMEI বা কভার মডেল লিখুন...">
       </div>
       <div class="chip-row" id="invFilterChips">
         <button class="chip active" data-filter="all" data-i18n="fAll">সব</button>
         <button class="chip" data-filter="in" data-i18n="fIn">🟢 আছে</button>
         <button class="chip" data-filter="low" data-i18n="fLow">🟡 কম আছে</button>
         <button class="chip" data-filter="out" data-i18n="fOut">🔴 নেই</button>
+      </div>
+      <div id="invMobileSubFilter" class="chip-row" style="display:none;">
+        <button class="chip active" data-msub="all">📱 সব মোবাইল আইটেম</button>
+        <button class="chip" data-msub="handset">📲 ফোন / হ্যান্ডসেট</button>
+        <button class="chip" data-msub="cover">🛡️ ব্যাক কভার ও গ্লাস</button>
+        <button class="chip" data-msub="charger">🔌 চার্জার ও অডিও</button>
+        <button class="chip" data-msub="accessory">💾 টুকিটাকি জিনিস</button>
+        <button class="chip" data-msub="part">🔧 স্পেয়ার পার্টস</button>
       </div>
       <div class="prod-grid" id="invGrid"></div>
     </div>
@@ -706,9 +745,16 @@ body.dark .nav-item.active { color: var(--info); }
       <div class="card">
         <div class="card-title">
           <span data-i18n="pickProducts">মাল বেছে নিন</span>
-          <button class="btn btn-outline btn-sm" id="btnPosScan">📷 <span data-i18n="scanBarcode">বারকোড</span></button>
+          <button class="btn btn-outline btn-sm" id="btnPosScan">📷 <span data-i18n="scanBarcode">বারকোড / IMEI</span></button>
         </div>
-        <input type="text" id="posSearch" class="input" style="margin-bottom:10px;" data-i18n-ph="searchProdPh" placeholder="নাম বা বারকোড দিয়ে খুঁজুন...">
+        <input type="text" id="posSearch" class="input" style="margin-bottom:10px;" data-i18n-ph="searchProdPh" placeholder="নাম, মডেল, IMEI বা বারকোড দিয়ে খুঁজুন...">
+        <div id="posQuickMobChips" class="chip-row" style="display:none;margin-bottom:8px;">
+          <button class="chip" data-qsearch="গ্লাস">🛡️ গ্লাস</button>
+          <button class="chip" data-qsearch="কভার">📱 ব্যাক কভার</button>
+          <button class="chip" data-qsearch="চার্জার">🔌 চার্জার/কেবল</button>
+          <button class="chip" data-qsearch="ইয়ারফোন">🎧 ইয়ারফোন/TWS</button>
+          <button class="chip" data-qsearch="">🔄 সব দেখান</button>
+        </div>
         <div class="prod-grid" id="posProdGrid"></div>
       </div>
 
@@ -758,6 +804,11 @@ body.dark .nav-item.active { color: var(--info); }
             </div>
           </div>
 
+          <div id="posExchangeRow" style="display:none;margin-bottom:8px;">
+            <label class="field-label">🔄 পুরনো ফোন এক্সচেঞ্জ ছাড় (Exchange Value ₹)</label>
+            <input type="number" id="posExchangeVal" class="input" value="0" min="0" placeholder="0">
+          </div>
+
           <div id="posCashGivenRow" style="margin-bottom:8px;">
             <div class="form-grid">
               <div>
@@ -784,7 +835,7 @@ body.dark .nav-item.active { color: var(--info); }
 
           <div style="background:var(--surface-2);padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:14px;border:1px solid var(--border);">
             <div style="display:flex;justify-content:space-between;"><span data-i18n="subtotal">সাবটোটাল</span><strong id="posSubtotal">₹0</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span data-i18n="discount">ডিসকাউন্ট</span><strong id="posDiscTotal">₹0</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span data-i18n="discount">ডিসকাউন্ট / এক্সচেঞ্জ</span><strong id="posDiscTotal">₹0</strong></div>
             <div style="display:flex;justify-content:space-between;font-size:18px;margin-top:4px;padding-top:4px;border-top:1px solid var(--border);"><span data-i18n="grandTotal">সর্বমোট</span><strong id="posGrandTotal" style="color:var(--primary-2);">₹0</strong></div>
             <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:13px;">
               <span><span data-i18n="paid">জমা</span>: <strong id="posPaidShow" style="color:var(--success);">₹0</strong></span>
@@ -817,7 +868,7 @@ body.dark .nav-item.active { color: var(--info); }
       <button class="chip active" data-acctab="closing" data-i18n="tabClosing">💵 দৈনিক ক্যাশ ক্লোজিং</button>
       <button class="chip" data-acctab="expenses" data-i18n="tabExpenses">🧾 খরচের খাতা</button>
       <button class="chip" data-acctab="suppliers" data-i18n="tabSuppliers">🚚 সাপ্লায়ার খাতা</button>
-      <button class="chip" data-acctab="mistris" data-i18n="tabMistris">🛠️ মিস্ত্রি কমিশন</button>
+      <button class="chip" data-acctab="mistris" data-i18n="tabMistris">🛠️ মিস্ত্রি / টেকনিশিয়ান</button>
       <button class="chip" data-acctab="damage" data-i18n="tabDamage">⚠️ নষ্ট/ড্যামেজ</button>
     </div>
 
@@ -891,7 +942,7 @@ body.dark .nav-item.active { color: var(--info); }
     <div id="acc-mistris" class="acc-pane" style="display:none;">
       <div class="card">
         <div class="card-title">
-          <span>🛠️ <span data-i18n="tabMistris">ইলেকট্রিশিয়ান / মিস্ত্রি কমিশন খাতা</span></span>
+          <span>🛠️ <span data-i18n="tabMistris">মিস্ত্রি / মোবাইল টেকনিশিয়ান খাতা</span></span>
           <button class="btn btn-primary btn-sm" id="btnAddMistri">+ <span data-i18n="addMistri">মিস্ত্রি যোগ</span></button>
         </div>
         <div id="mistriList"></div>
@@ -912,7 +963,7 @@ body.dark .nav-item.active { color: var(--info); }
           </div>
           <div>
             <label class="field-label" data-i18n="dmgReason">কারণ</label>
-            <input type="text" id="dmgReason" class="input" placeholder="যেমন: ভেঙে গেছে / ইঁদুরে কেটেছে">
+            <input type="text" id="dmgReason" class="input" placeholder="যেমন: ভেঙে গেছে / ড্যামেজ">
           </div>
           <div style="display:flex;align-items:flex-end;">
             <button class="btn btn-danger btn-block" id="btnSaveDamage">✓ <span data-i18n="saveDamage">ড্যামেজ রেকর্ড</span></button>
@@ -1049,7 +1100,150 @@ body.dark .nav-item.active { color: var(--info); }
     </div>
   </section>
 
-  <!-- 10. SETTINGS & BACKUP VIEW -->
+  <!-- 10. MOBILE SERVICE, RECHARGE, SIM, EXCHANGE & EMI DESK -->
+  <section id="view-mobile-desk" class="view-section">
+    <div class="chip-row" id="mobDeskTabs">
+      <button class="chip active" data-mobtab="repairs">🔧 রিপেয়ার জব কার্ড</button>
+      <button class="chip" data-mobtab="recharge">📲 রিচার্জ, সিম ও ওয়ালেট</button>
+      <button class="chip" data-mobtab="exchange">🔄 সেকেন্ড-হ্যান্ড ও এক্সচেঞ্জ</button>
+      <button class="chip" data-mobtab="emi">💳 EMI / কিস্তি খাতা</button>
+    </div>
+
+    <!-- Tab A: Mobile Repairing & Service Center -->
+    <div id="mob-repairs" class="mob-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🔧 নতুন মোবাইল রিপেয়ার জব কার্ড</span>
+          <span class="badge b-blue" id="repairPendingBadge">0 পেন্ডিং</span>
+        </div>
+        <div class="form-grid">
+          <div><label class="field-label">কাস্টমারের নাম *</label><input type="text" id="repCustName" class="input" placeholder="নাম লিখুন"></div>
+          <div><label class="field-label">মোবাইল নম্বর *</label><input type="tel" id="repCustPhone" class="input" placeholder="98xxxxxxxx"></div>
+          <div><label class="field-label">মোবাইলের মডেল ও IMEI</label><input type="text" id="repModel" class="input" placeholder="যেমন: Redmi Note 12"></div>
+          <div><label class="field-label">সমস্যার বিবরণ *</label><input type="text" id="repIssue" class="input" placeholder="যেমন: ডিসপ্লে ভাঙা / চার্জিং পোর্ট"></div>
+          <div><label class="field-label">স্ক্রিন লক / পাসকোড (ঐচ্ছিক)</label><input type="text" id="repLockNote" class="input" placeholder="যেমন: 1234 বা প্যাটার্ন"></div>
+          <div><label class="field-label">ডেলিভারি তারিখ</label><input type="date" id="repDeliveryDate" class="input"></div>
+          <div><label class="field-label">পার্টস খরচ (কেনা দাম ₹)</label><input type="number" id="repPartsCost" class="input" value="0" min="0"></div>
+          <div><label class="field-label">মোট বিল / চার্জ (₹)</label><input type="number" id="repTotalCharge" class="input" value="0" min="0"></div>
+          <div><label class="field-label">অ্যাডভান্স জমা (₹)</label><input type="number" id="repAdvance" class="input" value="0" min="0"></div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:12.5px;font-weight:700;">
+            <label><input type="checkbox" id="repChkSim"> SIM ট্রে আছে</label>
+            <label><input type="checkbox" id="repChkSd"> মেমোরি কার্ড আছে</label>
+            <label><input type="checkbox" id="repChkSc"> ব্র্যান্ড সার্ভিস সেন্টারে পাঠানো</label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="btnAddRepairJob" style="margin-top:12px;">✓ রিপেয়ার জব কার্ড সেভ করুন</button>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 রিপেয়ারিং তালিকা ও স্ট্যাটাস</div>
+        <div id="repairJobList"></div>
+      </div>
+    </div>
+
+    <!-- Tab B: Recharge, SIM, Wallet & Counter Services -->
+    <div id="mob-recharge" class="mob-pane" style="display:none;">
+      <div class="card">
+        <div class="card-title">💳 অপারেটর ওয়ালেট / Lapu ব্যালেন্স</div>
+        <div class="kpi-grid" id="walletKpis"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="walOperator" class="select" style="width:150px;">
+            <option value="Jio">Jio</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Vi">Vi</option>
+            <option value="BSNL">BSNL</option>
+            <option value="DTH">DTH</option>
+          </select>
+          <input type="number" id="walAddAmt" class="input" style="width:160px;" placeholder="ব্যালেন্স লোড (₹)">
+          <button class="btn btn-primary btn-sm" id="btnLoadWallet">+ ওয়ালেটে লোড করুন</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📲 রিচার্জ, DTH ও কাউন্টার সার্ভিস এন্ট্রি</div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">সার্ভিসের ধরন</label>
+            <select id="rcType" class="select">
+              <option value="Jio Recharge">Jio মোবাইল রিচার্জ</option>
+              <option value="Airtel Recharge">Airtel মোবাইল রিচার্জ</option>
+              <option value="Vi Recharge">Vi মোবাইল রিচার্জ</option>
+              <option value="BSNL Recharge">BSNL মোবাইল রিচার্জ</option>
+              <option value="DTH Recharge">DTH টিভি রিচার্জ</option>
+              <option value="New SIM / MNP">নতুন সিম / MNP পোর্ট</option>
+              <option value="Xerox / Print / Photo">জেরক্স / প্রিন্ট / ফটো / ল্যামিনেশন</option>
+              <option value="Money Transfer (AEPS)">মানি ট্রান্সফার / AEPS</option>
+            </select>
+          </div>
+          <div><label class="field-label">কাস্টমার নম্বর / বিবরণ</label><input type="text" id="rcNumber" class="input" placeholder="মোবাইল নং বা নাম"></div>
+          <div><label class="field-label">টাকার পরিমাণ (₹)</label><input type="number" id="rcAmount" class="input" placeholder="299"></div>
+          <div><label class="field-label">নিট কমিশন / লাভ (₹)</label><input type="number" id="rcProfit" class="input" placeholder="10"></div>
+        </div>
+        <button class="btn btn-success btn-block" id="btnSaveRecharge" style="margin-top:10px;">✓ সার্ভিস / রিচার্জ সেভ করুন</button>
+      </div>
+      <div class="card">
+        <div class="card-title">📜 আজকের রিচার্জ ও সিম লগ</div>
+        <div id="rechargeLogList"></div>
+      </div>
+    </div>
+
+    <!-- Tab C: Second-Hand Phone & Exchange Register -->
+    <div id="mob-exchange" class="mob-pane" style="display:none;">
+      <div class="card">
+        <div class="card-title">🔄 সেকেন্ড-হ্যান্ড ফোন কেনা / এক্সচেঞ্জ খাতা</div>
+        <div class="form-grid">
+          <div><label class="field-label">ফোনের মডেল *</label><input type="text" id="uxModel" class="input" placeholder="যেমন: Realme 11 Pro"></div>
+          <div><label class="field-label">IMEI নম্বর *</label><input type="text" id="uxImei" class="input" placeholder="15 সংখ্যার IMEI"></div>
+          <div><label class="field-label">বিক্রেতার নাম *</label><input type="text" id="uxSeller" class="input" placeholder="কাস্টমারের নাম"></div>
+          <div><label class="field-label">মোবাইল নম্বর</label><input type="tel" id="uxPhone" class="input" placeholder="98xxxxxxxx"></div>
+          <div>
+            <label class="field-label">আইডি প্রুফ ধরন</label>
+            <select id="uxIdType" class="select">
+              <option value="Voter ID">Voter ID</option>
+              <option value="Driving License">Driving License</option>
+              <option value="PAN Card">PAN Card</option>
+              <option value="Other ID">অন্যান্য আইডি</option>
+            </select>
+          </div>
+          <div><label class="field-label">কেনা / এক্সচেঞ্জ মূল্য (₹)</label><input type="number" id="uxBuyPrice" class="input" placeholder="5500"></div>
+        </div>
+        <button class="btn btn-primary btn-block" id="btnSaveUsedPhone" style="margin-top:10px;">✓ সেকেন্ড-হ্যান্ড ফোন রেকর্ড করুন</button>
+      </div>
+      <div class="card">
+        <div class="card-title">📱 সংরক্ষিত সেকেন্ড-হ্যান্ড ফোন তালিকা</div>
+        <div id="usedPhoneList"></div>
+      </div>
+    </div>
+
+    <!-- Tab D: EMI / Installment Tracker -->
+    <div id="mob-emi" class="mob-pane" style="display:none;">
+      <div class="card">
+        <div class="card-title">💳 মোবাইল EMI / কিস্তি খাতা</div>
+        <div class="form-grid">
+          <div><label class="field-label">কাস্টমারের নাম *</label><input type="text" id="emiCustName" class="input"></div>
+          <div><label class="field-label">মোবাইল নম্বর *</label><input type="tel" id="emiCustPhone" class="input"></div>
+          <div><label class="field-label">ফোনের মডেল ও IMEI</label><input type="text" id="emiModel" class="input"></div>
+          <div>
+            <label class="field-label">ফিন্যান্স কোম্পানি</label>
+            <select id="emiProvider" class="select">
+              <option value="Bajaj Finserv">Bajaj Finserv</option>
+              <option value="TVS Credit">TVS Credit</option>
+              <option value="Samsung Finance+">Samsung Finance+</option>
+              <option value="Shop Own Credit">দোকানের নিজস্ব কিস্তি</option>
+            </select>
+          </div>
+          <div><label class="field-label">মোট বকেয়া কিস্তি টাকা (₹)</label><input type="number" id="emiTotalDue" class="input" placeholder="8000"></div>
+          <div><label class="field-label">পরবর্তী কিস্তির তারিখ</label><input type="date" id="emiNextDate" class="input"></div>
+        </div>
+        <button class="btn btn-primary btn-block" id="btnSaveEmi" style="margin-top:10px;">✓ EMI রেকর্ড যোগ করুন</button>
+      </div>
+      <div class="card">
+        <div class="card-title">📅 চলমান EMI / কিস্তি তালিকা</div>
+        <div id="emiList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. SETTINGS & BACKUP VIEW -->
   <section id="view-settings" class="view-section">
     <div class="chip-row" id="setTabs">
       <button class="chip active" data-settab="backup" data-i18n="setBackup">🛡️ ব্যাকআপ ও রিস্টোর</button>
@@ -1065,7 +1259,7 @@ body.dark .nav-item.active { color: var(--info); }
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v6"/><path d="M9 12l3 3 3-3"/></svg>
             <span data-i18n="offlineBackupTitle">১০০% অফলাইন IndexedDB স্টোরেজ ও ফাইল ব্যাকআপ</span>
           </span>
-          <span class="badge b-green" id="lastBackupBadge">IndexedDB • v2.0</span>
+          <span class="badge b-green" id="lastBackupBadge">IndexedDB • v2.1</span>
         </div>
         <p style="font-size:13.5px;color:var(--text-muted);margin-top:0;" data-i18n="backupDesc">
           সব ডাটা আপনার ডিভাইসের নিরাপদ IndexedDB ডাটাবেসে সংরক্ষিত থাকে (৫ MB সীমা মুক্ত)। পাশাপাশি নিয়মিত নিচের বাটনে ট্যাপ করে .json ব্যাকআপ ফাইল সেভ করে রাখুন।
@@ -1122,11 +1316,11 @@ body.dark .nav-item.active { color: var(--info); }
 
     <div id="set-shop" class="set-pane" style="display:none;">
       <div class="card">
-        <div class="card-title" data-i18n="shopProfileTitle">দোকানের তথ্য ও লোগো আপলোড</div>
+        <div class="card-title" data-i18n="shopProfileTitle">৩টি দোকানের তথ্য ও লোগো আপলোড</div>
         <div class="form-grid">
           <div class="card" style="margin:0;">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-              <img id="setLogoElec" src="" alt="Electric Logo" style="width:58px;height:58px;border-radius:50%;border:2px solid #2563eb;">
+              <img id="setLogoElec" src="" alt="Electric Logo" style="width:56px;height:56px;border-radius:50%;border:2px solid #2563eb;">
               <div>
                 <strong>⚡ <span data-i18n="shopElectric">ইলেকট্রিক শপ</span></strong><br>
                 <label class="btn btn-outline btn-sm" style="margin-top:4px;cursor:pointer;">
@@ -1145,7 +1339,26 @@ body.dark .nav-item.active { color: var(--info); }
 
           <div class="card" style="margin:0;">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-              <img id="setLogoCloth" src="" alt="Clothing Logo" style="width:58px;height:58px;border-radius:50%;border:2px solid #a21caf;">
+              <img id="setLogoMobile" src="" alt="Mobile Logo" style="width:56px;height:56px;border-radius:50%;border:2px solid #0284c7;">
+              <div>
+                <strong>📱 <span data-i18n="shopMobile">মোবাইল শপ</span></strong><br>
+                <label class="btn btn-outline btn-sm" style="margin-top:4px;cursor:pointer;">
+                  <span data-i18n="changeLogo">লোগো বদলান</span>
+                  <input type="file" id="inpLogoMobile" accept="image/*" style="display:none;">
+                </label>
+              </div>
+            </div>
+            <label class="field-label" data-i18n="shopNameLbl">দোকানের নাম</label>
+            <input type="text" id="cfgMobileName" class="input" style="margin-bottom:6px;">
+            <label class="field-label" data-i18n="shopAddrLbl">ঠিকানা</label>
+            <input type="text" id="cfgMobileAddr" class="input" style="margin-bottom:6px;">
+            <label class="field-label" data-i18n="shopPhoneLbl">ফোন নম্বর</label>
+            <input type="text" id="cfgMobilePhone" class="input">
+          </div>
+
+          <div class="card" style="margin:0;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <img id="setLogoCloth" src="" alt="Clothing Logo" style="width:56px;height:56px;border-radius:50%;border:2px solid #a21caf;">
               <div>
                 <strong>👕 <span data-i18n="shopClothing">জামাকাপড় শপ</span></strong><br>
                 <label class="btn btn-outline btn-sm" style="margin-top:4px;cursor:pointer;">
@@ -1177,11 +1390,11 @@ body.dark .nav-item.active { color: var(--info); }
       <div class="card">
         <div class="card-title">
           <span>🚀 অ্যাপ ভার্সন ও আপডেট তথ্য</span>
-          <span class="badge b-blue">Version 2.0</span>
+          <span class="badge b-blue">Version 2.1</span>
         </div>
         <div style="font-size:13.5px;line-height:1.6;color:var(--text-muted);">
-          <strong style="color:var(--text);">MS কমিউনিকেশন — ভার্সন 2.0 (Second Release)</strong><br>
-          • <strong>v2.0 নতুনত্ব:</strong> IndexedDB স্টোরেজ, ৩টি দোকানের জন্য ৩টি আলাদা রঙের থিম (নীল, পার্পল, টিল), ডার্ক/লাইট মোড সাদা স্পট ফিক্স, রিপোর্ট ডেট ফিল্টার ও প্রাইস ট্যাগ প্রিন্ট।
+          <strong style="color:var(--text);">MS কমিউনিকেশন — ভার্সন 2.1 (Third Release)</strong><br>
+          • <strong>v2.1 নতুনত্ব:</strong> ৪টি শপ সুইচার (ইলেকট্রিক শপ, মোবাইল শপ, জামাকাপড় শপ ও সব দোকান), মোবাইল শপের জন্য IMEI, ব্যাক কভার/গ্লাস মডেল ট্যাগ, স্পেয়ার পার্টস, রিপেয়ার জব কার্ড, রিচার্জ/সিম/ওয়ালেট লগ, সেকেন্ড-হ্যান্ড ফোন এক্সচেঞ্জ ও EMI কিস্তি ট্র্যাকার।
         </div>
       </div>
       <div class="card">
@@ -1238,12 +1451,21 @@ body.dark .nav-item.active { color: var(--info); }
 
 <script>
 (() => {
-  const APP_VERSION = "2.0";
+  const APP_VERSION = "2.1";
   const LOGO_ELECTRIC = "data:image/webp;base64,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";
+  const LOGO_MOBILE = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22mg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230284c7%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2276%22%20fill%3D%22url%28%23mg%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Crect%20x%3D%2254%22%20y%3D%2234%22%20width%3D%2252%22%20height%3D%2292%22%20rx%3D%2210%22%20fill%3D%22%230f172a%22%20stroke%3D%22%23fbbf24%22%20stroke-width%3D%223.5%22/%3E%0A%20%20%3Crect%20x%3D%2260%22%20y%3D%2244%22%20width%3D%2240%22%20height%3D%2268%22%20rx%3D%224%22%20fill%3D%22%230ea5e9%22%20fill-opacity%3D%220.25%22/%3E%0A%20%20%3Ccircle%20cx%3D%2280%22%20cy%3D%22119%22%20r%3D%223.5%22%20fill%3D%22%23fbbf24%22/%3E%0A%20%20%3Ctext%20x%3D%2280%22%20y%3D%2284%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20font-family%3D%22sans-serif%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EMS%3C/text%3E%0A%3C/svg%3E";
   const LOGO_CLOTHING = "data:image/webp;base64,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";
   const STORAGE_KEY = "ms_comm_prod_db_v1";
   const IDB_NAME = "MSCommunicationRoyalDB";
   const IDB_STORE = "app_state";
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   // IndexedDB Adapter with automatic migration from legacy localStorage
   const AppStorage = {
@@ -1310,21 +1532,22 @@ body.dark .nav-item.active { color: var(--info); }
       offlineBadge: "১০০% অফলাইন",
       backupBtn: "ব্যাকআপ",
       shopElectric: "ইলেকট্রিক শপ",
+      shopMobile: "মোবাইল শপ",
       shopClothing: "জামাকাপড় শপ",
-      shopAll: "দুই দোকান",
+      shopAll: "সব দোকান",
       navNewBill: "নতুন বিল", subNewBill: "বিক্রি ও ইনভয়েস",
-      navInventory: "মালের তালিকা", subInventory: "স্টক ও বারকোড",
+      navInventory: "মালের তালিকা", subInventory: "স্টক, IMEI ও বারকোড",
       navDues: "বাকি খাতা", subDues: "তাগাদা ও জমা",
       navCash: "ক্যাশ / হিসাব", subCash: "ক্লোজিং, খরচ, সাপ্লায়ার",
       navOrders: "অর্ডার তালিকা", subOrders: "সাপ্লায়ার অর্ডার",
       navPromo: "WhatsApp প্রচার", subPromo: "ক্যাটালগ ও পোস্টার",
       navReports: "রিপোর্ট ও লাভ-ক্ষতি", subReports: "দৈনিক, সাপ্তাহিক, মাসিক",
       navReturns: "রিটার্ন ও ওয়ারেন্টি", subReturns: "এক্সচেঞ্জ ও ক্লেইম",
-      navSettings: "ব্যাকআপ, সেটিংস ও গাইড", subSettings: "রিস্টোর, পিন, লোগো, v2.0",
+      navSettings: "ব্যাকআপ, সেটিংস ও গাইড", subSettings: "রিস্টোর, পিন, লোগো, v2.1",
       recentBills: "সাম্প্রতিক বিলসমূহ",
-      scanBarcode: "বারকোড স্ক্যান",
+      scanBarcode: "বারকোড / IMEI",
       addProduct: "নতুন মাল যোগ",
-      searchProdPh: "মালের নাম, মডেল বা বারকোড লিখুন...",
+      searchProdPh: "মালের নাম, মডেল, IMEI বা কভার মডেল লিখুন...",
       fAll: "সব", fIn: "🟢 আছে", fLow: "🟡 কম আছে", fOut: "🔴 নেই",
       pickProducts: "মাল বেছে নিন",
       cartTitle: "বিল কার্ট", clear: "মুছুন",
@@ -1334,7 +1557,7 @@ body.dark .nav-item.active { color: var(--info); }
       pmCash: "💵 নগদ ক্যাশ (অফলাইন)", pmUpi: "📱 UPI / GPay / PhonePe (অনলাইন)",
       pmBkash: "📱 বিকাশ / নগদ (অনলাইন)", pmBank: "🏦 ব্যাংক ট্রান্সফার (অনলাইন)",
       pmDue: "📝 সম্পূর্ণ বাকি", pmPartial: "⚖️ আংশিক জমা + বাকি",
-      paidAmount: "এখন জমা দিয়েছেন", subtotal: "সাবটোটাল", discount: "ডিসকাউন্ট",
+      paidAmount: "এখন জমা দিয়েছেন", subtotal: "সাবটোটাল", discount: "ডিসকাউন্ট / এক্সচেঞ্জ",
       grandTotal: "সর্বমোট", paid: "জমা", due: "বাকি",
       generateBill: "বিল তৈরি ও সেভ করুন",
       tabClosing: "💵 দৈনিক ক্যাশ ক্লোজিং", tabExpenses: "🧾 খরচের খাতা", tabSuppliers: "🚚 সাপ্লায়ার খাতা",
@@ -1361,7 +1584,7 @@ body.dark .nav-item.active { color: var(--info); }
       downloadBackup: "ফোনে ব্যাকআপ সেভ করুন (.json)", restoreBackup: "ব্যাকআপ ফাইল থেকে রিস্টোর",
       storageUsage: "ডিভাইস IndexedDB স্টোরেজ কোটা", ownerPinLabel: "মালিকের ৪ সংখ্যার পিন পরিবর্তন",
       save: "সেভ", currencyLabel: "কারেন্সি সিম্বল",
-      shopProfileTitle: "দোকানের তথ্য ও লোগো আপলোড", changeLogo: "লোগো বদলান",
+      shopProfileTitle: "৩টি দোকানের তথ্য ও লোগো আপলোড", changeLogo: "লোগো বদলান",
       shopNameLbl: "দোকানের নাম", shopAddrLbl: "ঠিকানা", shopPhoneLbl: "ফোন নম্বর",
       auditLogTitle: "পরিবর্তনের ইতিহাস (বাতিল বিল ও দাম বদল)",
       checklistTitle: "✈️ অফলাইন টেস্ট চেকলিস্ট (ফ্লাইট মোড পরীক্ষা)",
@@ -1375,7 +1598,7 @@ body.dark .nav-item.active { color: var(--info); }
       appLockSettingTitle: "🔐 অ্যাপ লক সিস্টেম (অ্যাপ খুললেই পিন চাইবে)",
       appLockSettingDesc: "চালু রাখলে প্রতিবার অ্যাপ খোলার সময় ৪ সংখ্যার পিন দিয়ে আনলক করতে হবে।",
       holdBill: "হোল্ড", cashGiven: "কাস্টমার নগদ দিয়েছেন", duePromiseDate: "📅 কবে বাকি টাকা দেবেন? (নোটিফিকেশন তারিখ)",
-      tabMistris: "🛠️ মিস্ত্রি কমিশন", tabDamage: "⚠️ নষ্ট/ড্যামেজ", addMistri: "মিস্ত্রি যোগ",
+      tabMistris: "🛠️ মিস্ত্রি / টেকনিশিয়ান", tabDamage: "⚠️ নষ্ট/ড্যামেজ", addMistri: "মিস্ত্রি যোগ",
       selectProd: "মাল বাছুন", dmgQty: "নষ্ট সংখ্যা", dmgReason: "কারণ", saveDamage: "ড্যামেজ রেকর্ড",
       printTags: "প্রাইস ট্যাগ", downloadPdfCatalog: "PDF ক্যাটালগ"
     },
@@ -1385,21 +1608,22 @@ body.dark .nav-item.active { color: var(--info); }
       offlineBadge: "100% OFFLINE",
       backupBtn: "Backup",
       shopElectric: "Electric Shop",
+      shopMobile: "Mobile Shop",
       shopClothing: "Clothing Shop",
-      shopAll: "Both Shops",
+      shopAll: "All Shops",
       navNewBill: "New Bill", subNewBill: "POS & Invoice",
-      navInventory: "Inventory", subInventory: "Stock & Barcode",
+      navInventory: "Inventory", subInventory: "Stock, IMEI & Barcode",
       navDues: "Due Ledger", subDues: "Reminders & Pay",
       navCash: "Cash / Accounts", subCash: "Closing, Expense, Supplier",
       navOrders: "Order List", subOrders: "Supplier Reorder",
       navPromo: "WhatsApp Promo", subPromo: "Catalog & Poster",
       navReports: "Reports & Profit", subReports: "Daily, Weekly, Monthly",
       navReturns: "Return & Warranty", subReturns: "Exchange & Claims",
-      navSettings: "Backup, Settings & Guide", subSettings: "Restore, PIN, Logo, v2.0",
+      navSettings: "Backup, Settings & Guide", subSettings: "Restore, PIN, Logo, v2.1",
       recentBills: "Recent Bills",
-      scanBarcode: "Scan Barcode",
+      scanBarcode: "Barcode / IMEI",
       addProduct: "Add Product",
-      searchProdPh: "Search by name, model or barcode...",
+      searchProdPh: "Search by name, model, IMEI or cover fit...",
       fAll: "All", fIn: "🟢 In Stock", fLow: "🟡 Low Stock", fOut: "🔴 Out of Stock",
       pickProducts: "Select Products",
       cartTitle: "Bill Cart", clear: "Clear",
@@ -1409,7 +1633,7 @@ body.dark .nav-item.active { color: var(--info); }
       pmCash: "💵 Cash (Offline)", pmUpi: "📱 UPI / GPay / PhonePe (Online)",
       pmBkash: "📱 bKash / Nagad (Online)", pmBank: "🏦 Bank Transfer (Online)",
       pmDue: "📝 Full Due (Credit)", pmPartial: "⚖️ Partial Paid + Due",
-      paidAmount: "Paid Now", subtotal: "Subtotal", discount: "Discount",
+      paidAmount: "Paid Now", subtotal: "Subtotal", discount: "Discount / Exchange",
       grandTotal: "Grand Total", paid: "Paid", due: "Due",
       generateBill: "Generate & Save Bill",
       tabClosing: "💵 Daily Cash Closing", tabExpenses: "🧾 Expense Ledger", tabSuppliers: "🚚 Supplier Ledger",
@@ -1436,7 +1660,7 @@ body.dark .nav-item.active { color: var(--info); }
       downloadBackup: "Save Backup to Phone (.json)", restoreBackup: "Restore from Backup File",
       storageUsage: "Device IndexedDB Storage Quota", ownerPinLabel: "Change 4-Digit Owner PIN",
       save: "Save", currencyLabel: "Currency Symbol",
-      shopProfileTitle: "Shop Details & Logo Upload", changeLogo: "Change Logo",
+      shopProfileTitle: "3 Shops Details & Logo Upload", changeLogo: "Change Logo",
       shopNameLbl: "Shop Name", shopAddrLbl: "Address", shopPhoneLbl: "Phone Number",
       auditLogTitle: "Change History (Cancelled Bills & Price Edits)",
       checklistTitle: "✈️ Offline Test Checklist (Flight Mode Verification)",
@@ -1450,7 +1674,7 @@ body.dark .nav-item.active { color: var(--info); }
       appLockSettingTitle: "🔐 App Lock System (Require PIN on Startup)",
       appLockSettingDesc: "When ON, requires 4-digit Owner PIN every time the app opens.",
       holdBill: "Hold", cashGiven: "Cash Given by Customer", duePromiseDate: "📅 Due Promise Date (Alert Date)",
-      tabMistris: "🛠️ Mistri Commission", tabDamage: "⚠️ Damage Stock", addMistri: "Add Mistri",
+      tabMistris: "🛠️ Mistri / Technician", tabDamage: "⚠️ Damage Stock", addMistri: "Add Technician",
       selectProd: "Select Product", dmgQty: "Damaged Qty", dmgReason: "Reason", saveDamage: "Record Damage",
       printTags: "Price Tags", downloadPdfCatalog: "PDF Catalog"
     }
@@ -1485,6 +1709,17 @@ body.dark .nav-item.active { color: var(--info); }
           seq: 100,
           logo: LOGO_ELECTRIC
         },
+        mobile: {
+          nameBn: "MS মোবাইল শপ ও সার্ভিস",
+          nameEn: "MS Mobile Shop & Service",
+          propBn: "প্রোঃ মিজানুর রহমান",
+          propEn: "Prop: Mizanur Rahman",
+          address: "ডোমকল, মুর্শিদাবাদ",
+          phone: "9564549737",
+          prefix: "MSM",
+          seq: 100,
+          logo: LOGO_MOBILE
+        },
         clothing: {
           nameBn: "সুমাইয়া ফ্যাশন হাব",
           nameEn: "Sumaiya Fashion Hub",
@@ -1507,6 +1742,11 @@ body.dark .nav-item.active { color: var(--info); }
       heldCarts: [],
       mistris: [],
       damages: [],
+      repairs: [],
+      recharges: [],
+      wallets: { Jio: 2000, Airtel: 2000, Vi: 1000, BSNL: 500, DTH: 1000 },
+      usedPhones: [],
+      emis: [],
       auditLogs: [],
       checklist: { c1: false, c2: false, c3: false, c4: false, c5: false }
     };
@@ -1515,6 +1755,7 @@ body.dark .nav-item.active { color: var(--info); }
   let state = defaultState();
   let cart = [];
   let invFilter = "all";
+  let invMobileSub = "all";
   let promoTemplate = "stock";
   let promoHook = "🔥 আজকে লাস্ট অফার!";
   let promoOffer = { mode: "saved", val: 0, label: "" };
@@ -1525,15 +1766,20 @@ body.dark .nav-item.active { color: var(--info); }
 
   function smartAutoThumb(name, cat, shop) {
     const txt = `${name || ""} ${cat || ""}`.toLowerCase();
+    if (shop === "mobile") {
+      if (txt.includes("cover") || txt.includes("কভার") || txt.includes("glass") || txt.includes("গ্লাস")) return makeThumbSvg("🛡️", "#1e1b4b", "#0284c7");
+      if (txt.includes("charger") || txt.includes("cable") || txt.includes("চার্জার") || txt.includes("কেবল")) return makeThumbSvg("🔌", "#0f766e", "#0ea5e9");
+      if (txt.includes("earphone") || txt.includes("tws") || txt.includes("neckband") || txt.includes("ইয়ারফোন")) return makeThumbSvg("🎧", "#312e81", "#6366f1");
+      if (txt.includes("display") || txt.includes("battery") || txt.includes("ডিসপ্লে") || txt.includes("ব্যাটারি")) return makeThumbSvg("🔧", "#1e293b", "#475569");
+      return makeThumbSvg("📱", "#1e1b4b", "#0284c7");
+    }
     if (txt.includes("bulb") || txt.includes("led") || txt.includes("light") || txt.includes("লাইট")) return makeThumbSvg("💡", "#1e3a8a", "#2563eb");
     if (txt.includes("fan") || txt.includes("ফ্যান")) return makeThumbSvg("🌀", "#0f766e", "#0ea5e9");
     if (txt.includes("wire") || txt.includes("cable") || txt.includes("তার")) return makeThumbSvg("🔌", "#b45309", "#f59e0b");
     if (txt.includes("switch") || txt.includes("board") || txt.includes("socket") || txt.includes("বোর্ড")) return makeThumbSvg("⚡", "#4338ca", "#6366f1");
-    if (txt.includes("stabilizer") || txt.includes("inverter") || txt.includes("battery") || txt.includes("স্ট্যাবিলাইজার")) return makeThumbSvg("🔋", "#1e293b", "#475569");
     if (txt.includes("saree") || txt.includes("jamdani") || txt.includes("শাড়ি")) return makeThumbSvg("👘", "#9d174d", "#ec4899");
     if (txt.includes("punjabi") || txt.includes("shirt") || txt.includes("পাঞ্জাবি") || txt.includes("শার্ট")) return makeThumbSvg("👔", "#7c2d12", "#ea580c");
     if (txt.includes("three") || txt.includes("3-piece") || txt.includes("kurti") || txt.includes("থ্রি-পিস")) return makeThumbSvg("👗", "#6b21a8", "#a855f7");
-    if (txt.includes("jeans") || txt.includes("pant") || txt.includes("জিন্স") || txt.includes("প্যান্ট")) return makeThumbSvg("👖", "#1e3a8a", "#3b82f6");
     return makeThumbSvg(shop === "electric" ? "⚡" : "👕", shop === "electric" ? "#1e3a8a" : "#701a75", shop === "electric" ? "#2563eb" : "#db2777");
   }
 
@@ -1589,14 +1835,15 @@ body.dark .nav-item.active { color: var(--info); }
   }
 
   function applyThemeAndLang() {
-    document.body.classList.remove("shop-electric", "shop-clothing", "shop-all");
+    document.body.classList.remove("shop-electric", "shop-mobile", "shop-clothing", "shop-all");
     document.body.classList.add("shop-" + state.activeShop);
     document.body.classList.toggle("dark", !!state.dark);
     document.documentElement.classList.toggle("dark-root", !!state.dark);
 
     const metaTheme = document.getElementById("metaThemeColor");
     if (metaTheme) {
-      metaTheme.setAttribute("content", state.activeShop === "clothing" ? "#4a044e" : (state.activeShop === "all" ? "#064e3b" : "#172554"));
+      const map = { electric: "#172554", mobile: "#1e1b4b", clothing: "#4a044e", all: "#064e3b" };
+      metaTheme.setAttribute("content", map[state.activeShop] || "#172554");
     }
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -1611,6 +1858,7 @@ body.dark .nav-item.active { color: var(--info); }
     document.getElementById("appVersionBadge").textContent = "v" + APP_VERSION;
 
     const sElec = state.shops.electric;
+    const sMob = state.shops.mobile;
     const sCloth = state.shops.clothing;
     const hLogo = document.getElementById("headerLogo");
     const hName = document.getElementById("headerShopName");
@@ -1619,14 +1867,18 @@ body.dark .nav-item.active { color: var(--info); }
       hLogo.src = sElec.logo;
       hName.textContent = state.lang === "bn" ? sElec.nameBn : sElec.nameEn;
       hProp.textContent = state.lang === "bn" ? sElec.propBn : sElec.propEn;
+    } else if (state.activeShop === "mobile") {
+      hLogo.src = sMob.logo;
+      hName.textContent = state.lang === "bn" ? sMob.nameBn : sMob.nameEn;
+      hProp.textContent = state.lang === "bn" ? sMob.propBn : sMob.propEn;
     } else if (state.activeShop === "clothing") {
       hLogo.src = sCloth.logo;
       hName.textContent = state.lang === "bn" ? sCloth.nameBn : sCloth.nameEn;
       hProp.textContent = state.lang === "bn" ? sCloth.propBn : sCloth.propEn;
     } else {
       hLogo.src = sElec.logo;
-      hName.textContent = state.lang === "bn" ? "MS কমিউনিকেশন + সুমাইয়া ফ্যাশন" : "MS Communication + Sumaiya Fashion";
-      hProp.textContent = state.lang === "bn" ? "দুই দোকান মিলিয়ে ড্যাশবোর্ড" : "Combined Dual-Shop Dashboard";
+      hName.textContent = state.lang === "bn" ? "MS কমিউনিকেশন • ৩ দোকান একসাথে" : "MS Communication • All 3 Shops";
+      hProp.textContent = state.lang === "bn" ? "ইলেকট্রিক + মোবাইল + জামাকাপড়" : "Electric + Mobile + Clothing";
     }
     document.getElementById("pinLogo").src = sElec.logo;
     document.querySelectorAll(".shop-pill").forEach(btn => {
@@ -1664,11 +1916,17 @@ body.dark .nav-item.active { color: var(--info); }
     const today = todayStr();
     const activeBills = state.bills.filter(b => b.status !== "CANCELLED" && matchShop(b.shop));
     const todayBills = activeBills.filter(b => b.date === today);
+
+    // Include today's recharge profit & delivered repair profit when in mobile or all shops
+    const todayRecharges = (state.activeShop === "mobile" || state.activeShop === "all")
+      ? state.recharges.filter(r => r.date === today) : [];
+    const rcProfit = todayRecharges.reduce((s, r) => s + Number(r.profit || 0), 0);
+
     const todaySales = todayBills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
     const todayProfit = todayBills.reduce((s, b) => {
       const cost = b.items.reduce((c, it) => c + Number(it.buyPrice || 0) * Number(it.qty || 1), 0);
       return s + (Number(b.grandTotal || 0) - cost);
-    }, 0);
+    }, 0) + rcProfit;
     const totalDue = activeBills.reduce((s, b) => s + Number(b.due || 0), 0);
     const offlineCashIn = todayBills.filter(b => b.payTag === "OFFLINE").reduce((s, b) => s + Number(b.paid || 0), 0);
     const todayExp = state.expenses.filter(e => e.date === today && matchShop(e.shop)).reduce((s, e) => s + Number(e.amount || 0), 0);
@@ -1680,6 +1938,22 @@ body.dark .nav-item.active { color: var(--info); }
       <div class="kpi-box red"><div class="kpi-label">${t("kpiDue")}</div><div class="kpi-val">${money(totalDue)}</div><div class="kpi-sub">${activeBills.filter(b => b.due > 0).length} ${state.lang === "bn" ? "জন কাস্টমার" : "customers"}</div></div>
       <div class="kpi-box amber"><div class="kpi-label">${t("kpiCash")}</div><div class="kpi-val">${money(cashInHand)}</div><div class="kpi-sub">${state.lang === "bn" ? "খরচ বাদে" : "After expense"}</div></div>
     `;
+
+    // Show Mobile Service, Repair, Recharge & EMI Desk banner on Mobile Shop or All Shops
+    const mobSlot = document.getElementById("homeMobileDeskSlot");
+    if (state.activeShop === "mobile" || state.activeShop === "all") {
+      const pendingRep = state.repairs.filter(r => r.status !== "Delivered").length;
+      mobSlot.innerHTML = `<div class="mobile-desk-banner">
+        <div>
+          <div style="font-size:15.5px;font-weight:800;">📱 মোবাইল সার্ভিস, রিপেয়ার, রিচার্জ ও EMI ডেস্ক</div>
+          <div style="font-size:12px;opacity:0.9;">রিপেয়ার জব কার্ড (${pendingRep} পেন্ডিং) • রিচার্জ ও সিম ওয়ালেট • সেকেন্ড-হ্যান্ড এক্সচেঞ্জ • কিস্তি খাতা</div>
+        </div>
+        <button class="btn btn-warning btn-sm" id="btnOpenMobileDesk" style="background:#fbbf24;color:#0f172a;">খুলুন →</button>
+      </div>`;
+      document.getElementById("btnOpenMobileDesk").addEventListener("click", () => navigate("mobile-desk"));
+    } else {
+      mobSlot.innerHTML = "";
+    }
 
     const lowProds = state.products.filter(p => matchShop(p.shop) && stockStatus(p) !== "in");
     const dueAlerts = activeBills.filter(b => b.due > 0 && b.duePromiseDate && b.duePromiseDate <= today);
@@ -1716,13 +1990,13 @@ body.dark .nav-item.active { color: var(--info); }
           const st = stockStatus(p);
           const bCls = st === "in" ? "b-green" : (st === "low" ? "b-amber" : "b-red");
           const bTxt = st === "in" ? `${t("inStock")} (${qty})` : (st === "low" ? `${t("lowStock")} (${qty})` : t("outStock"));
-          return `<div class="hs-card" data-hsedit="${p.id}">
+          return `<div class="hs-card" data-hsedit="${esc(p.id)}">
             <div class="hs-img">
-              <img src="${p.img}" alt="${p.name}">
+              <img src="${p.img}" alt="${esc(p.name)}">
               <span class="badge ${bCls} hs-badge">${bTxt}</span>
             </div>
             <div class="hs-info">
-              <div class="hs-name">${p.name}</div>
+              <div class="hs-name">${esc(p.name)}</div>
               <div class="hs-price">${money(p.sellPrice)}</div>
             </div>
           </div>`;
@@ -1743,11 +2017,11 @@ body.dark .nav-item.active { color: var(--info); }
       <thead><tr><th>${state.lang === "bn" ? "বিল নং" : "Bill #"}</th><th>${state.lang === "bn" ? "কাস্টমার" : "Customer"}</th><th>${state.lang === "bn" ? "মোট" : "Total"}</th><th>${state.lang === "bn" ? "অবস্থা" : "Status"}</th><th></th></tr></thead>
       <tbody>${recent.map(b => `
         <tr style="${b.status === "CANCELLED" ? "opacity:0.55;text-decoration:line-through;" : ""}">
-          <td><strong>${b.billNo}</strong><div style="font-size:11px;color:var(--text-muted);">${b.date} ${b.time}</div></td>
-          <td>${b.customerName || (state.lang === "bn" ? "ক্যাশ কাস্টমার" : "Walk-in")}</td>
+          <td><strong>${esc(b.billNo)}</strong><div style="font-size:11px;color:var(--text-muted);">${esc(b.date)} ${esc(b.time)}</div></td>
+          <td>${esc(b.customerName) || (state.lang === "bn" ? "ক্যাশ কাস্টমার" : "Walk-in")}</td>
           <td><strong>${money(b.grandTotal)}</strong><div style="font-size:11px;">${b.due > 0 ? `<span style="color:var(--danger);">${t("due")}: ${money(b.due)}</span>` : `<span style="color:var(--success);">${t("paid")}</span>`}</div></td>
-          <td>${b.status === "CANCELLED" ? `<span class="badge b-red">${state.lang === "bn" ? "বাতিল" : "Cancelled"}</span>` : `<span class="badge ${b.payTag === "ONLINE" ? "b-blue" : "b-green"}">${b.payTag}</span>`}</td>
-          <td><button class="btn btn-outline btn-sm" data-openbill="${b.id}">🧾 ${state.lang === "bn" ? "বিল" : "View"}</button></td>
+          <td>${b.status === "CANCELLED" ? `<span class="badge b-red">${state.lang === "bn" ? "বাতিল" : "Cancelled"}</span>` : `<span class="badge ${b.payTag === "ONLINE" ? "b-blue" : "b-green"}">${esc(b.payTag)}</span>`}</td>
+          <td><button class="btn btn-outline btn-sm" data-openbill="${esc(b.id)}">🧾 ${state.lang === "bn" ? "বিল" : "View"}</button></td>
         </tr>
       `).join("")}</tbody></table></div>`;
     recEl.querySelectorAll("[data-openbill]").forEach(btn => {
@@ -1760,11 +2034,18 @@ body.dark .nav-item.active { color: var(--info); }
     document.querySelectorAll("#invFilterChips .chip").forEach(c => {
       c.classList.toggle("active", c.dataset.filter === invFilter);
     });
+    const mobSubRow = document.getElementById("invMobileSubFilter");
+    mobSubRow.style.display = (state.activeShop === "mobile" || state.activeShop === "all") ? "flex" : "none";
+    mobSubRow.querySelectorAll(".chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.msub === invMobileSub);
+    });
+
     const list = state.products.filter(p => {
       if (!matchShop(p.shop)) return false;
       if (invFilter !== "all" && stockStatus(p) !== invFilter) return false;
+      if (invMobileSub !== "all" && p.shop === "mobile" && (p.subCategory || "accessory") !== invMobileSub) return false;
       if (q) {
-        const hay = `${p.name} ${p.category} ${p.brand || ""} ${p.model || ""} ${p.barcode || ""}`.toLowerCase();
+        const hay = `${p.name} ${p.category} ${p.brand || ""} ${p.model || ""} ${p.barcode || ""} ${p.imei || ""} ${p.compatibleModels || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1779,26 +2060,27 @@ body.dark .nav-item.active { color: var(--info); }
       const st = stockStatus(p);
       const badgeCls = st === "in" ? "b-green" : (st === "low" ? "b-amber" : "b-red");
       const badgeTxt = st === "in" ? `${t("inStock")} (${qty})` : (st === "low" ? `${t("lowStock")} (${qty})` : t("outStock"));
-      const extra = p.shop === "electric"
-        ? `${p.brand || ""} ${p.model || ""} ${p.warranty ? "• 🛡️ " + p.warranty : ""}`
-        : (p.variants ? p.variants.map(v => `${v.label}:${v.stock}`).join(", ") : "");
+      const shopIcon = p.shop === "electric" ? "⚡" : (p.shop === "mobile" ? "📱" : "👕");
+      const extra = p.shop === "clothing"
+        ? (p.variants ? p.variants.map(v => `${v.label}:${v.stock}`).join(", ") : "")
+        : `${p.brand || ""} ${p.model || ""} ${p.imei ? "• IMEI:" + p.imei : ""} ${p.compatibleModels ? "• Fit:" + p.compatibleModels : ""} ${p.warranty ? "• 🛡️ " + p.warranty : ""}`;
       return `<div class="prod-card">
         <div class="prod-img-wrap">
-          <img src="${p.img}" alt="${p.name}">
-          <span class="badge ${p.shop === "electric" ? "b-blue" : "b-amber"} shop-tag">${p.shop === "electric" ? "⚡" : "👕"}</span>
+          <img src="${p.img}" alt="${esc(p.name)}">
+          <span class="badge b-blue shop-tag">${shopIcon}</span>
           <span class="badge ${badgeCls} stock-tag">${badgeTxt}</span>
         </div>
         <div class="prod-body">
-          <div class="prod-name">${p.name}</div>
-          <div class="prod-meta">${p.category} • ${p.unit}</div>
-          <div class="prod-meta">${extra}</div>
+          <div class="prod-name">${esc(p.name)}</div>
+          <div class="prod-meta">${esc(p.category)} • ${esc(p.unit)}</div>
+          <div class="prod-meta">${esc(extra)}</div>
           <div class="prod-price-row">
             <span class="prod-price">${money(p.sellPrice)}</span>
             <span style="font-size:12px;color:var(--text-muted);">${state.hideCost ? "" : `${state.lang === "bn" ? "কেনা" : "Buy"}: ${money(p.buyPrice)}`}</span>
           </div>
           <div class="prod-actions">
-            <button class="btn btn-primary btn-sm" style="flex:1;" data-editprod="${p.id}">✏️ ${t("edit")}</button>
-            ${st !== "in" ? `<button class="btn btn-warning btn-sm" data-addorder="${p.id}">🛒 ${t("orderBtn")}</button>` : ""}
+            <button class="btn btn-primary btn-sm" style="flex:1;" data-editprod="${esc(p.id)}">✏️ ${t("edit")}</button>
+            ${st !== "in" ? `<button class="btn btn-warning btn-sm" data-addorder="${esc(p.id)}">🛒 ${t("orderBtn")}</button>` : ""}
           </div>
         </div>
       </div>`;
@@ -1821,6 +2103,7 @@ body.dark .nav-item.active { color: var(--info); }
     const existing = prodId ? state.products.find(p => p.id === prodId) : null;
     const shopVal = existing ? existing.shop : (state.activeShop === "all" ? "electric" : state.activeShop);
     const isCloth = shopVal === "clothing";
+    const isMobile = shopVal === "mobile";
     const varStr = existing && existing.variants ? existing.variants.map(v => `${v.label}:${v.stock}`).join(", ") : "M/White:5, L/Blue:4";
     openModal(existing ? (state.lang === "bn" ? "মালের তথ্য বদলান" : "Edit Product") : t("addProduct"), `
       <form id="prodForm">
@@ -1829,16 +2112,17 @@ body.dark .nav-item.active { color: var(--info); }
             <label class="field-label">${state.lang === "bn" ? "দোকান" : "Shop"}</label>
             <select id="pfShop" class="select">
               <option value="electric" ${shopVal === "electric" ? "selected" : ""}>⚡ ${t("shopElectric")}</option>
+              <option value="mobile" ${shopVal === "mobile" ? "selected" : ""}>📱 ${t("shopMobile")}</option>
               <option value="clothing" ${shopVal === "clothing" ? "selected" : ""}>👕 ${t("shopClothing")}</option>
             </select>
           </div>
           <div>
             <label class="field-label">${state.lang === "bn" ? "মালের নাম *" : "Product Name *"}</label>
-            <input type="text" id="pfName" class="input" required value="${existing ? existing.name : ""}">
+            <input type="text" id="pfName" class="input" required value="${existing ? esc(existing.name) : ""}">
           </div>
           <div>
             <label class="field-label">${state.lang === "bn" ? "ক্যাটাগরি" : "Category"}</label>
-            <input type="text" id="pfCat" class="input" value="${existing ? existing.category : ""}">
+            <input type="text" id="pfCat" class="input" value="${existing ? esc(existing.category) : ""}">
           </div>
           <div>
             <label class="field-label">${state.lang === "bn" ? "ইউনিট" : "Unit"}</label>
@@ -1875,31 +2159,54 @@ body.dark .nav-item.active { color: var(--info); }
           </div>
           <div>
             <label class="field-label">${state.lang === "bn" ? "বারকোড" : "Barcode"}</label>
-            <input type="text" id="pfBarcode" class="input" value="${existing ? (existing.barcode || "") : "890" + Math.floor(100000 + Math.random() * 900000)}">
+            <input type="text" id="pfBarcode" class="input" value="${existing ? esc(existing.barcode || "") : "890" + Math.floor(100000 + Math.random() * 900000)}">
           </div>
           <div>
             <label class="field-label">${state.lang === "bn" ? "সাপ্লায়ারের নাম" : "Supplier"}</label>
-            <input type="text" id="pfSupplier" class="input" value="${existing ? (existing.supplier || "") : ""}">
+            <input type="text" id="pfSupplier" class="input" value="${existing ? esc(existing.supplier || "") : ""}">
           </div>
         </div>
 
         <div id="pfElecFields" style="margin-top:8px;${isCloth ? "display:none;" : ""}">
           <div class="form-grid">
-            <div><label class="field-label">${state.lang === "bn" ? "ব্র্যান্ড" : "Brand"}</label><input type="text" id="pfBrand" class="input" value="${existing ? (existing.brand || "") : ""}"></div>
-            <div><label class="field-label">${state.lang === "bn" ? "মডেল" : "Model"}</label><input type="text" id="pfModel" class="input" value="${existing ? (existing.model || "") : ""}"></div>
-            <div><label class="field-label">${state.lang === "bn" ? "ওয়ারেন্টি মেয়াদ" : "Warranty"}</label><input type="text" id="pfWarranty" class="input" placeholder="1 Year" value="${existing ? (existing.warranty || "") : ""}"></div>
+            <div><label class="field-label">${state.lang === "bn" ? "ব্র্যান্ড" : "Brand"}</label><input type="text" id="pfBrand" class="input" value="${existing ? esc(existing.brand || "") : ""}"></div>
+            <div><label class="field-label">${state.lang === "bn" ? "মডেল / RAM-ROM" : "Model / RAM-ROM"}</label><input type="text" id="pfModel" class="input" value="${existing ? esc(existing.model || "") : ""}"></div>
+            <div><label class="field-label">${state.lang === "bn" ? "ওয়ারেন্টি মেয়াদ" : "Warranty"}</label><input type="text" id="pfWarranty" class="input" placeholder="1 Year" value="${existing ? esc(existing.warranty || "") : ""}"></div>
+          </div>
+        </div>
+
+        <div id="pfMobileFields" style="margin-top:8px;${isMobile ? "" : "display:none;"}">
+          <div class="form-grid">
+            <div>
+              <label class="field-label">📱 মোবাইল আইটেম ধরন</label>
+              <select id="pfMobSubCat" class="select">
+                <option value="handset" ${existing && existing.subCategory === "handset" ? "selected" : ""}>📲 ফোন / হ্যান্ডসেট</option>
+                <option value="cover" ${existing && existing.subCategory === "cover" ? "selected" : ""}>🛡️ ব্যাক কভার ও গ্লাস</option>
+                <option value="charger" ${existing && existing.subCategory === "charger" ? "selected" : ""}>🔌 চার্জার ও অডিও</option>
+                <option value="accessory" ${!existing || existing.subCategory === "accessory" ? "selected" : ""}>💾 টুকিটাকি জিনিস (OTG/SD/Stand)</option>
+                <option value="part" ${existing && existing.subCategory === "part" ? "selected" : ""}>🔧 স্পেয়ার পার্টস (ডিসপ্লে/ব্যাটারি)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">🔢 IMEI 1 / IMEI 2 (ফোনের জন্য)</label>
+              <input type="text" id="pfImei" class="input" placeholder="যেমন: 356789..." value="${existing ? esc(existing.imei || "") : ""}">
+            </div>
+            <div style="grid-column:1/-1;">
+              <label class="field-label">🛡️ কভার / গ্লাস কোন কোন মডেলে লাগবে (Compatible Models)</label>
+              <input type="text" id="pfCompat" class="input" placeholder="যেমন: Redmi 12 / Poco M6 / Realme C53" value="${existing ? esc(existing.compatibleModels || "") : ""}">
+            </div>
           </div>
         </div>
 
         <div id="pfClothFields" style="margin-top:8px;${isCloth ? "" : "display:none;"}">
           <label class="field-label">${state.lang === "bn" ? "সাইজ ও রং ভ্যারিয়েন্ট (ফরম্যাট: সাইজ/রং:স্টক)" : "Size & Color Variants (Format: Size/Color:Stock)"}</label>
-          <input type="text" id="pfVariants" class="input" value="${varStr}">
+          <input type="text" id="pfVariants" class="input" value="${esc(varStr)}">
         </div>
 
         <div style="margin-top:10px;padding:10px;background:var(--surface-2);border-radius:12px;border:1px solid var(--border);">
           <label class="field-label">${state.lang === "bn" ? "মালের আসল ছবি (হোম পেজ ও তালিকায় এই ছবিই দেখাবে)" : "Real Product Photo (Shown on Home & Inventory)"}</label>
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <img id="pfImgPreview" src="${existing ? existing.img : makeThumbSvg(isCloth ? "👕" : "⚡", isCloth ? "#701a75" : "#1e3a8a", isCloth ? "#db2777" : "#2563eb")}" alt="Preview" style="width:74px;height:74px;border-radius:10px;object-fit:cover;border:2px solid var(--border);">
+            <img id="pfImgPreview" src="${existing ? existing.img : smartAutoThumb("", "", shopVal)}" alt="Preview" style="width:74px;height:74px;border-radius:10px;object-fit:cover;border:2px solid var(--border);">
             <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;">
               <label class="btn btn-primary btn-sm" style="cursor:pointer;">
                 📷 ${state.lang === "bn" ? "ক্যামেরায় ছবি তুলুন" : "Take Photo"}
@@ -1922,7 +2229,9 @@ body.dark .nav-item.active { color: var(--info); }
     const pfShop = document.getElementById("pfShop");
     pfShop.addEventListener("change", () => {
       const c = pfShop.value === "clothing";
+      const m = pfShop.value === "mobile";
       document.getElementById("pfElecFields").style.display = c ? "none" : "block";
+      document.getElementById("pfMobileFields").style.display = m ? "block" : "none";
       document.getElementById("pfClothFields").style.display = c ? "block" : "none";
     });
 
@@ -1950,11 +2259,12 @@ body.dark .nav-item.active { color: var(--info); }
       ev.preventDefault();
       const s = pfShop.value;
       const newSell = Number(document.getElementById("pfSell").value || 0);
+      const defaultCat = s === "electric" ? "ইলেকট্রিক" : (s === "mobile" ? "মোবাইল ও অ্যাক্সেসরিজ" : "জামাকাপড়");
       const itemData = {
         id: existing ? existing.id : uid("p"),
         shop: s,
         name: document.getElementById("pfName").value.trim(),
-        category: document.getElementById("pfCat").value.trim() || (s === "electric" ? "ইলেকট্রিক" : "জামাকাপড়"),
+        category: document.getElementById("pfCat").value.trim() || defaultCat,
         unit: document.getElementById("pfUnit").value,
         buyPrice: Number(document.getElementById("pfBuy").value || 0),
         sellPrice: newSell,
@@ -1966,17 +2276,22 @@ body.dark .nav-item.active { color: var(--info); }
         supplier: document.getElementById("pfSupplier").value.trim(),
         img: uploadedImg || smartAutoThumb(document.getElementById("pfName").value.trim(), document.getElementById("pfCat").value.trim(), s)
       };
-      if (s === "electric") {
-        itemData.brand = document.getElementById("pfBrand").value.trim();
-        itemData.model = document.getElementById("pfModel").value.trim();
-        itemData.warranty = document.getElementById("pfWarranty").value.trim();
-      } else {
+      if (s === "clothing") {
         const raw = document.getElementById("pfVariants").value.split(",").map(x => x.trim()).filter(Boolean);
         itemData.variants = raw.map(seg => {
           const [lbl, stk] = seg.split(":");
           return { label: (lbl || "Standard").trim(), stock: Number(stk || 0) };
         });
         itemData.stock = itemData.variants.reduce((a, v) => a + v.stock, 0);
+      } else {
+        itemData.brand = document.getElementById("pfBrand").value.trim();
+        itemData.model = document.getElementById("pfModel").value.trim();
+        itemData.warranty = document.getElementById("pfWarranty").value.trim();
+        if (s === "mobile") {
+          itemData.subCategory = document.getElementById("pfMobSubCat").value;
+          itemData.imei = document.getElementById("pfImei").value.trim();
+          itemData.compatibleModels = document.getElementById("pfCompat").value.trim();
+        }
       }
 
       if (existing) {
@@ -2013,17 +2328,17 @@ body.dark .nav-item.active { color: var(--info); }
   }
 
   function openBarcodeModal(onFound) {
-    openModal(state.lang === "bn" ? "📷 অফলাইন বারকোড স্ক্যানার" : "📷 Offline Barcode Scanner", `
+    openModal(state.lang === "bn" ? "📷 অফলাইন বারকোড / IMEI স্ক্যানার" : "📷 Offline Barcode / IMEI Scanner", `
       <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
-        ${state.lang === "bn" ? "বারকোড স্ক্যানার গান বা কীবোর্ড দিয়ে বারকোড লিখুন/ট্যাপ করুন:" : "Scan with barcode reader or enter barcode below:"}
+        ${state.lang === "bn" ? "বারকোড স্ক্যানার গান বা কীবোর্ড দিয়ে বারকোড / IMEI লিখুন বা ট্যাপ করুন:" : "Scan with barcode reader or enter barcode / IMEI below:"}
       </p>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <input type="text" id="bcManualInp" class="input" placeholder="890111001" autofocus>
+        <input type="text" id="bcManualInp" class="input" placeholder="890111001 বা IMEI" autofocus>
         <button class="btn btn-primary" id="btnBcGo">${t("search")}</button>
       </div>
       <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">${state.lang === "bn" ? "দ্রুত টেস্ট বারকোড (ট্যাপ করুন):" : "Quick Test Barcodes:"}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        ${state.products.slice(0, 6).map(p => `<button class="chip" data-bc="${p.barcode}">${p.barcode} (${p.name.slice(0, 16)})</button>`).join("")}
+        ${state.products.slice(0, 6).map(p => `<button class="chip" data-bc="${esc(p.barcode)}">${esc(p.barcode)} (${esc(p.name.slice(0, 16))})</button>`).join("")}
       </div>
     `);
     document.getElementById("btnBcGo").addEventListener("click", () => {
@@ -2047,9 +2362,9 @@ body.dark .nav-item.active { color: var(--info); }
         ${prods.map(p => `
           <div style="border:1.5px dashed var(--primary-2);border-radius:10px;padding:10px;text-align:center;background:var(--surface-2);">
             <div style="font-size:11px;font-weight:800;color:var(--primary-2);">MS COMMUNICATION</div>
-            <div style="font-size:13.5px;font-weight:800;margin:4px 0;">${p.name}</div>
+            <div style="font-size:13.5px;font-weight:800;margin:4px 0;">${esc(p.name)}</div>
             <div style="font-size:18px;font-weight:800;">${money(p.sellPrice)}</div>
-            <div style="font-size:10.5px;color:var(--text-muted);letter-spacing:1px;">*${p.barcode || p.id}*</div>
+            <div style="font-size:10.5px;color:var(--text-muted);letter-spacing:1px;">*${esc(p.barcode || p.id)}*</div>
           </div>
         `).join("")}
       </div>
@@ -2061,10 +2376,14 @@ body.dark .nav-item.active { color: var(--info); }
   // POS Rendering
   function renderPos() {
     const q = (document.getElementById("posSearch").value || "").trim().toLowerCase();
+    const isMobOrAll = state.activeShop === "mobile" || state.activeShop === "all";
+    document.getElementById("posQuickMobChips").style.display = isMobOrAll ? "flex" : "none";
+    document.getElementById("posExchangeRow").style.display = isMobOrAll ? "block" : "none";
+
     const list = state.products.filter(p => {
       if (!matchShop(p.shop)) return false;
       if (q) {
-        const hay = `${p.name} ${p.brand || ""} ${p.model || ""} ${p.barcode || ""}`.toLowerCase();
+        const hay = `${p.name} ${p.brand || ""} ${p.model || ""} ${p.barcode || ""} ${p.imei || ""} ${p.compatibleModels || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2080,14 +2399,14 @@ body.dark .nav-item.active { color: var(--info); }
       const qty = calcProductStock(p);
       return `<div class="prod-card">
         <div class="prod-img-wrap" style="height:102px;">
-          <img src="${p.img}" alt="${p.name}">
+          <img src="${p.img}" alt="${esc(p.name)}">
           <span class="badge ${qty > 0 ? "b-green" : "b-red"} stock-tag">${qty > 0 ? qty : t("outStock")}</span>
         </div>
         <div class="prod-body" style="padding:9px;">
-          <div class="prod-name" style="font-size:13.5px;">${p.name}</div>
+          <div class="prod-name" style="font-size:13.5px;">${esc(p.name)}</div>
           <div class="prod-price-row">
             <span class="prod-price" style="font-size:16px;">${money(p.sellPrice)}</span>
-            <button class="btn btn-primary btn-sm" ${qty <= 0 ? "disabled style='opacity:0.45;'" : ""} data-addcart="${p.id}">+ ${t("addToCart")}</button>
+            <button class="btn btn-primary btn-sm" ${qty <= 0 ? "disabled style='opacity:0.45;'" : ""} data-addcart="${esc(p.id)}">+ ${t("addToCart")}</button>
           </div>
         </div>
       </div>`;
@@ -2107,7 +2426,7 @@ body.dark .nav-item.active { color: var(--info); }
       cart.push({
         productId: p.id, shop: p.shop, name: p.name, qty: 1,
         price: p.sellPrice, buyPrice: p.buyPrice, unitDisc: itemDisc,
-        warranty: p.warranty || ""
+        warranty: p.warranty || "", imei: p.imei || ""
       });
     }
     renderCart();
@@ -2121,8 +2440,8 @@ body.dark .nav-item.active { color: var(--info); }
       el.innerHTML = cart.map((c, idx) => `
         <div class="cart-item">
           <div style="min-width:0;flex:1;">
-            <div style="font-weight:700;font-size:13.5px;">${c.name}</div>
-            <div style="font-size:12px;color:var(--text-muted);">${money(c.price)} × ${c.qty} ${c.unitDisc ? `(-${money(c.unitDisc * c.qty)})` : ""}</div>
+            <div style="font-weight:700;font-size:13.5px;">${esc(c.name)}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${money(c.price)} × ${c.qty} ${c.imei ? `• IMEI:${esc(c.imei)}` : ""} ${c.unitDisc ? `(-${money(c.unitDisc * c.qty)})` : ""}</div>
           </div>
           <div class="qty-ctrl">
             <button class="qty-btn" data-cdec="${idx}">−</button>
@@ -2144,8 +2463,9 @@ body.dark .nav-item.active { color: var(--info); }
     const itemDisc = cart.reduce((s, c) => s + (c.unitDisc || 0) * c.qty, 0);
     const rawBillDisc = Number(document.getElementById("posBillDisc").value || 0);
     const billDiscType = document.getElementById("posBillDiscType").value;
+    const exchangeVal = Number(document.getElementById("posExchangeVal").value || 0);
     const extraDisc = billDiscType === "pct" ? Math.round((subtotal - itemDisc) * rawBillDisc / 100) : rawBillDisc;
-    const totalDisc = Math.min(subtotal, itemDisc + extraDisc);
+    const totalDisc = Math.min(subtotal, itemDisc + extraDisc + exchangeVal);
     const grand = Math.max(0, subtotal - totalDisc);
     const pm = document.getElementById("posPayMethod").value;
     document.getElementById("posPartialRow").style.display = pm === "partial" ? "block" : "none";
@@ -2211,7 +2531,7 @@ body.dark .nav-item.active { color: var(--info); }
         productId: c.productId, name: c.name, qty: c.qty, price: c.price,
         buyPrice: c.buyPrice, disc: (c.unitDisc || 0) * c.qty,
         total: c.price * c.qty - (c.unitDisc || 0) * c.qty,
-        warranty: c.warranty
+        warranty: c.warranty, imei: c.imei || ""
       })),
       subtotal, discount: totalDisc, grandTotal: grand, paid, due,
       duePromiseDate: due > 0 ? (document.getElementById("posDueDate").value || "") : "",
@@ -2223,6 +2543,7 @@ body.dark .nav-item.active { color: var(--info); }
     document.getElementById("posCustName").value = "";
     document.getElementById("posCustPhone").value = "";
     document.getElementById("posBillDisc").value = "0";
+    document.getElementById("posExchangeVal").value = "0";
     document.getElementById("posPaidInput").value = "0";
     document.getElementById("posCashGiven").value = "";
     document.getElementById("posDueDate").value = "";
@@ -2235,7 +2556,7 @@ body.dark .nav-item.active { color: var(--info); }
   function openInvoiceModal(billId) {
     const b = state.bills.find(x => x.id === billId);
     if (!b) return;
-    const s = state.shops[b.shop];
+    const s = state.shops[b.shop] || state.shops.electric;
     const shopName = state.lang === "bn" ? s.nameBn : s.nameEn;
     const propName = state.lang === "bn" ? s.propBn : s.propEn;
     openModal(`🧾 ${b.billNo}`, `
@@ -2248,19 +2569,19 @@ body.dark .nav-item.active { color: var(--info); }
         <div class="inv-header">
           <img src="${s.logo}" class="inv-logo" alt="Logo">
           <div>
-            <div style="font-size:18px;font-weight:800;">${shopName}</div>
-            <div style="font-size:12px;color:var(--invoice-muted);">${propName}</div>
-            <div style="font-size:12px;color:var(--invoice-muted);">${s.address} | 📞 ${s.phone}</div>
+            <div style="font-size:18px;font-weight:800;">${esc(shopName)}</div>
+            <div style="font-size:12px;color:var(--invoice-muted);">${esc(propName)}</div>
+            <div style="font-size:12px;color:var(--invoice-muted);">${esc(s.address)} | 📞 ${esc(s.phone)}</div>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
           <div>
-            <div><strong>${state.lang === "bn" ? "বিল নং" : "Bill No"}:</strong> ${b.billNo} ${b.status === "CANCELLED" ? `<span style="color:var(--danger);">(${state.lang === "bn" ? "বাতিল" : "CANCELLED"})</span>` : ""}</div>
-            <div><strong>${state.lang === "bn" ? "তারিখ" : "Date"}:</strong> ${b.date} ${b.time}</div>
+            <div><strong>${state.lang === "bn" ? "বিল নং" : "Bill No"}:</strong> ${esc(b.billNo)} ${b.status === "CANCELLED" ? `<span style="color:var(--danger);">(${state.lang === "bn" ? "বাতিল" : "CANCELLED"})</span>` : ""}</div>
+            <div><strong>${state.lang === "bn" ? "তারিখ" : "Date"}:</strong> ${esc(b.date)} ${esc(b.time)}</div>
           </div>
           <div style="text-align:right;">
-            <div><strong>${state.lang === "bn" ? "কাস্টমার" : "Customer"}:</strong> ${b.customerName}</div>
-            ${b.customerPhone ? `<div>📞 ${b.customerPhone}</div>` : ""}
+            <div><strong>${state.lang === "bn" ? "কাস্টমার" : "Customer"}:</strong> ${esc(b.customerName)}</div>
+            ${b.customerPhone ? `<div>📞 ${esc(b.customerPhone)}</div>` : ""}
           </div>
         </div>
         <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:10px;">
@@ -2276,8 +2597,9 @@ body.dark .nav-item.active { color: var(--info); }
             ${b.items.map(it => `
               <tr style="border-bottom:1px solid var(--invoice-border);">
                 <td style="padding:6px;">
-                  <strong>${it.name}</strong>
-                  ${it.warranty ? `<div style="font-size:11px;color:var(--info);">🛡️ Warranty: ${it.warranty}</div>` : ""}
+                  <strong>${esc(it.name)}</strong>
+                  ${it.imei ? `<div style="font-size:11px;color:var(--primary-2);">📱 IMEI: ${esc(it.imei)}</div>` : ""}
+                  ${it.warranty ? `<div style="font-size:11px;color:var(--info);">🛡️ Warranty: ${esc(it.warranty)}</div>` : ""}
                   ${it.disc > 0 ? `<div style="font-size:11px;color:var(--success);">Disc: -${money(it.disc)}</div>` : ""}
                 </td>
                 <td style="padding:6px;text-align:center;">${it.qty}</td>
@@ -2321,7 +2643,14 @@ body.dark .nav-item.active { color: var(--info); }
         b.status = "CANCELLED";
         b.items.forEach(it => {
           const p = state.products.find(x => x.id === it.productId);
-          if (p) p.stock = Number(p.stock || 0) + it.qty;
+          if (p) {
+            if (p.shop === "clothing" && Array.isArray(p.variants) && p.variants.length) {
+              p.variants[0].stock = Number(p.variants[0].stock || 0) + it.qty;
+              p.stock = calcProductStock(p);
+            } else {
+              p.stock = Number(p.stock || 0) + it.qty;
+            }
+          }
         });
         state.auditLogs.unshift({ id: uid("a"), date: todayStr() + " " + nowTimeStr(), shop: b.shop, text: `বিল বাতিল: ${b.billNo} (${money(b.grandTotal)})` });
         saveState();
@@ -2333,12 +2662,13 @@ body.dark .nav-item.active { color: var(--info); }
   }
 
   function downloadBillAsPng(b) {
-    const s = state.shops[b.shop];
+    const s = state.shops[b.shop] || state.shops.electric;
     const canvas = document.createElement("canvas");
-    canvas.width = 760; canvas.height = 560 + b.items.length * 42;
+    canvas.width = 760; canvas.height = 560 + b.items.length * 46;
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = b.shop === "clothing" ? "#701a75" : "#1e40af"; ctx.fillRect(0, 0, canvas.width, 118);
+    ctx.fillStyle = b.shop === "clothing" ? "#701a75" : (b.shop === "mobile" ? "#0284c7" : "#1e40af");
+    ctx.fillRect(0, 0, canvas.width, 118);
     ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px sans-serif";
     ctx.fillText(state.lang === "bn" ? s.nameBn : s.nameEn, 32, 52);
     ctx.fillStyle = "#fde68a"; ctx.font = "17px sans-serif";
@@ -2356,10 +2686,11 @@ body.dark .nav-item.active { color: var(--info); }
     y += 38;
     ctx.font = "17px sans-serif";
     b.items.forEach(it => {
-      ctx.fillText(it.name.slice(0, 32), 40, y);
+      const label = it.imei ? `${it.name} [IMEI:${it.imei}]` : it.name;
+      ctx.fillText(label.slice(0, 34), 40, y);
       ctx.fillText(String(it.qty), 468, y);
       ctx.fillText(money(it.total), 600, y);
-      y += 38;
+      y += 40;
     });
     y += 16;
     ctx.font = "bold 22px sans-serif";
@@ -2379,14 +2710,14 @@ body.dark .nav-item.active { color: var(--info); }
   }
 
   function shareBillWhatsApp(b) {
-    const s = state.shops[b.shop];
+    const s = state.shops[b.shop] || state.shops.electric;
     const shopName = state.lang === "bn" ? s.nameBn : s.nameEn;
     const lines = [
       `*${shopName}*`,
       `🧾 Bill: ${b.billNo} (${b.date})`,
       `👤 ${b.customerName}`,
       `--------------------`,
-      ...b.items.map(it => `• ${it.name} × ${it.qty} = ${money(it.total)}`),
+      ...b.items.map(it => `• ${it.name}${it.imei ? ` (IMEI: ${it.imei})` : ""} × ${it.qty} = ${money(it.total)}`),
       `--------------------`,
       `*Total: ${money(b.grandTotal)}*`,
       `Paid: ${money(b.paid)}${b.due > 0 ? ` | *Due: ${money(b.due)}*` : ""}`,
@@ -2411,9 +2742,9 @@ body.dark .nav-item.active { color: var(--info); }
       <div class="card" style="margin-bottom:10px;border-left:4px solid var(--danger);">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
           <div>
-            <strong style="font-size:15.5px;">${b.customerName}</strong>
-            <div style="font-size:12.5px;color:var(--text-muted);">📞 ${b.customerPhone || "N/A"} • ${b.billNo} (${b.date})</div>
-            ${b.duePromiseDate ? `<div style="font-size:12px;color:var(--warning);font-weight:700;">📅 ${state.lang === "bn" ? "প্রতিশ্রুত তারিখ" : "Due Date"}: ${b.duePromiseDate}</div>` : ""}
+            <strong style="font-size:15.5px;">${esc(b.customerName)}</strong>
+            <div style="font-size:12.5px;color:var(--text-muted);">📞 ${esc(b.customerPhone) || "N/A"} • ${esc(b.billNo)} (${esc(b.date)})</div>
+            ${b.duePromiseDate ? `<div style="font-size:12px;color:var(--warning);font-weight:700;">📅 ${state.lang === "bn" ? "প্রতিশ্রুত তারিখ" : "Due Date"}: ${esc(b.duePromiseDate)}</div>` : ""}
           </div>
           <div style="text-align:right;">
             <div style="font-size:18px;font-weight:800;color:var(--danger);">${money(b.due)}</div>
@@ -2421,9 +2752,9 @@ body.dark .nav-item.active { color: var(--info); }
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          <button class="btn btn-success btn-sm" data-collectdue="${b.id}">💵 ${state.lang === "bn" ? "টাকা জমা নিন" : "Collect Payment"}</button>
-          <button class="btn btn-wa btn-sm" data-reminddue="${b.id}">💬 ${state.lang === "bn" ? "WhatsApp তাগাদা" : "Send Reminder"}</button>
-          <button class="btn btn-outline btn-sm" data-viewduebill="${b.id}">🧾 ${state.lang === "bn" ? "বিল দেখুন" : "View Bill"}</button>
+          <button class="btn btn-success btn-sm" data-collectdue="${esc(b.id)}">💵 ${state.lang === "bn" ? "টাকা জমা নিন" : "Collect Payment"}</button>
+          <button class="btn btn-wa btn-sm" data-reminddue="${esc(b.id)}">💬 ${state.lang === "bn" ? "WhatsApp তাগাদা" : "Send Reminder"}</button>
+          <button class="btn btn-outline btn-sm" data-viewduebill="${esc(b.id)}">🧾 ${state.lang === "bn" ? "বিল দেখুন" : "View Bill"}</button>
         </div>
       </div>
     `).join("");
@@ -2461,7 +2792,7 @@ body.dark .nav-item.active { color: var(--info); }
       btn.addEventListener("click", () => {
         const b = state.bills.find(x => x.id === btn.dataset.reminddue);
         if (!b) return;
-        const s = state.shops[b.shop];
+        const s = state.shops[b.shop] || state.shops.electric;
         const msg = state.lang === "bn"
           ? `আসসালামু আলাইকুম ${b.customerName}, ${s.nameBn} থেকে বলছি। আপনার বিল (${b.billNo}) বাবদ ${money(b.due)} বাকি আছে। অনুগ্রহ করে সুবিধা মতো পরিশোধ করবেন। ধন্যবাদ।`
           : `Hello ${b.customerName}, reminder from ${s.nameEn}: your pending due for Bill ${b.billNo} is ${money(b.due)}. Kindly clear at your earliest convenience. Thank you.`;
@@ -2497,7 +2828,7 @@ body.dark .nav-item.active { color: var(--info); }
     const closings = state.closings.filter(c => matchShop(c.shop)).slice().reverse();
     document.getElementById("closingHistoryList").innerHTML = closings.length
       ? closings.map(c => `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <div><strong>${c.date}</strong> <span style="font-size:12px;color:var(--text-muted);">${c.note || ""}</span></div>
+          <div><strong>${esc(c.date)}</strong> <span style="font-size:12px;color:var(--text-muted);">${esc(c.note)}</span></div>
           <div>${state.lang === "bn" ? "হাতে" : "Counted"}: <strong>${money(c.actual)}</strong> (Diff: ${money(c.diff)})</div>
         </div>`).join("")
       : `<div style="color:var(--text-muted);">${state.lang === "bn" ? "কোনো ক্লোজিং রেকর্ড নেই।" : "No closing records yet."}</div>`;
@@ -2505,7 +2836,7 @@ body.dark .nav-item.active { color: var(--info); }
     const exps = state.expenses.filter(e => matchShop(e.shop)).slice().reverse();
     document.getElementById("expenseList").innerHTML = exps.length
       ? exps.map(e => `<div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-          <div><strong>${e.category}</strong> <span style="font-size:12px;color:var(--text-muted);">(${e.date}) ${e.note || ""}</span></div>
+          <div><strong>${esc(e.category)}</strong> <span style="font-size:12px;color:var(--text-muted);">(${esc(e.date)}) ${esc(e.note)}</span></div>
           <strong style="color:var(--danger);">-${money(e.amount)}</strong>
         </div>`).join("")
       : `<div style="color:var(--text-muted);">${state.lang === "bn" ? "কোনো খরচের হিসাব নেই।" : "No expenses recorded."}</div>`;
@@ -2514,7 +2845,7 @@ body.dark .nav-item.active { color: var(--info); }
     document.getElementById("supplierList").innerHTML = sups.length
       ? sups.map(s => `<div class="card" style="margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <div><strong>${s.name}</strong><div style="font-size:12px;color:var(--text-muted);">📞 ${s.phone || "N/A"}</div></div>
+            <div><strong>${esc(s.name)}</strong><div style="font-size:12px;color:var(--text-muted);">📞 ${esc(s.phone) || "N/A"}</div></div>
             <div><span class="badge b-amber">${state.lang === "bn" ? "বাকি দেনা" : "Payable"}: ${money(s.due || 0)}</span></div>
           </div>
         </div>`).join("")
@@ -2524,14 +2855,14 @@ body.dark .nav-item.active { color: var(--info); }
     document.getElementById("mistriList").innerHTML = mistris.length
       ? mistris.map(m => `<div class="card" style="margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <div><strong>🛠️ ${m.name}</strong><div style="font-size:12px;color:var(--text-muted);">📞 ${m.phone || "N/A"}</div></div>
+            <div><strong>🛠️ ${esc(m.name)}</strong><div style="font-size:12px;color:var(--text-muted);">📞 ${esc(m.phone) || "N/A"}</div></div>
             <div style="display:flex;align-items:center;gap:6px;">
               <span class="badge b-blue">${state.lang === "bn" ? "কমিশন" : "Commission"}: ${money(m.commission || 0)}</span>
-              <button class="btn btn-primary btn-sm" data-addmcomm="${m.id}">+ ₹</button>
+              <button class="btn btn-primary btn-sm" data-addmcomm="${esc(m.id)}">+ ₹</button>
             </div>
           </div>
         </div>`).join("")
-      : `<div style="color:var(--text-muted);">${state.lang === "bn" ? "কোনো ইলেকট্রিশিয়ান বা মিস্ত্রি যোগ করা হয়নি।" : "No electricians/mistris added yet."}</div>`;
+      : `<div style="color:var(--text-muted);">${state.lang === "bn" ? "কোনো ইলেকট্রিশিয়ান বা টেকনিশিয়ান যোগ করা হয়নি।" : "No technicians/mistris added yet."}</div>`;
     document.querySelectorAll("[data-addmcomm]").forEach(btn => {
       btn.addEventListener("click", () => {
         const m = state.mistris.find(x => x.id === btn.dataset.addmcomm);
@@ -2543,11 +2874,11 @@ body.dark .nav-item.active { color: var(--info); }
 
     const dmgSel = document.getElementById("dmgProdSel");
     const prods = state.products.filter(p => matchShop(p.shop));
-    dmgSel.innerHTML = prods.map(p => `<option value="${p.id}">${p.name} (Stock: ${calcProductStock(p)})</option>`).join("");
+    dmgSel.innerHTML = prods.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (Stock: ${calcProductStock(p)})</option>`).join("");
     const dmgs = state.damages.filter(d => matchShop(d.shop)).slice().reverse();
     document.getElementById("damageList").innerHTML = dmgs.length
       ? dmgs.map(d => `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;">
-          <div><strong>${d.name}</strong> × ${d.qty} <span style="font-size:12px;color:var(--text-muted);">(${d.date}) ${d.reason || ""}</span></div>
+          <div><strong>${esc(d.name)}</strong> × ${d.qty} <span style="font-size:12px;color:var(--text-muted);">(${esc(d.date)}) ${esc(d.reason)}</span></div>
           <span class="badge b-red">-${money(d.loss)}</span>
         </div>`).join("")
       : `<div style="color:var(--text-muted);">${state.lang === "bn" ? "কোনো নষ্ট বা ড্যামেজ রেকর্ড নেই।" : "No damage records."}</div>`;
@@ -2564,12 +2895,12 @@ body.dark .nav-item.active { color: var(--info); }
     box.innerHTML = list.map(o => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:8px;flex-wrap:wrap;">
         <div>
-          <strong>${o.name}</strong>
-          <div style="font-size:12px;color:var(--text-muted);">🚚 ${o.supplier}</div>
+          <strong>${esc(o.name)}</strong>
+          <div style="font-size:12px;color:var(--text-muted);">🚚 ${esc(o.supplier)}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <span class="badge b-blue">Qty: ${o.qty}</span>
-          <button class="btn btn-danger btn-sm" data-delord="${o.id}">✕</button>
+          <button class="btn btn-danger btn-sm" data-delord="${esc(o.id)}">✕</button>
         </div>
       </div>
     `).join("");
@@ -2590,7 +2921,7 @@ body.dark .nav-item.active { color: var(--info); }
     document.getElementById("promoCountBadge").textContent = `${promoSelected.size} / 4`;
     const picker = document.getElementById("promoItemPicker");
     picker.innerHTML = prods.map(p => `
-      <button class="chip ${promoSelected.has(p.id) ? "active" : ""}" data-promopick="${p.id}">${p.name}</button>
+      <button class="chip ${promoSelected.has(p.id) ? "active" : ""}" data-promopick="${esc(p.id)}">${esc(p.name)}</button>
     `).join("");
     picker.querySelectorAll("[data-promopick]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2619,7 +2950,7 @@ body.dark .nav-item.active { color: var(--info); }
     const ctx = canvas.getContext("2d");
     const W = canvas.width, H = canvas.height;
     const shopKey = state.activeShop === "all" ? "electric" : state.activeShop;
-    const s = state.shops[shopKey];
+    const s = state.shops[shopKey] || state.shops.electric;
 
     const chosen = state.products.filter(p => promoSelected.has(p.id)).slice(0, 4);
     const loadedImgs = await Promise.all(chosen.map(p => loadImageAsync(p.img)));
@@ -2627,6 +2958,8 @@ body.dark .nav-item.active { color: var(--info); }
     const grad = ctx.createLinearGradient(0, 0, W, H);
     if (shopKey === "clothing") {
       grad.addColorStop(0, "#4a044e"); grad.addColorStop(1, "#a21caf");
+    } else if (shopKey === "mobile") {
+      grad.addColorStop(0, "#1e1b4b"); grad.addColorStop(1, "#0284c7");
     } else {
       grad.addColorStop(0, "#172554"); grad.addColorStop(1, "#2563eb");
     }
@@ -2745,9 +3078,9 @@ body.dark .nav-item.active { color: var(--info); }
     const soldMap = {};
     activeBills.forEach(b => b.items.forEach(it => { soldMap[it.name] = (soldMap[it.name] || 0) + it.qty; }));
     const sorted = Object.entries(soldMap).sort((a, b) => b[1] - a[1]);
-    document.getElementById("topSellingList").innerHTML = sorted.slice(0, 5).map(([n, q]) => `<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;"><span>${n}</span><strong>${q}</strong></div>`).join("") || `<div style="color:var(--text-muted);">-</div>`;
+    document.getElementById("topSellingList").innerHTML = sorted.slice(0, 5).map(([n, q]) => `<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;"><span>${esc(n)}</span><strong>${q}</strong></div>`).join("") || `<div style="color:var(--text-muted);">-</div>`;
     const slow = state.products.filter(p => matchShop(p.shop) && !soldMap[p.name]).slice(0, 5);
-    document.getElementById("slowMovingList").innerHTML = slow.map(p => `<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;"><span>${p.name}</span><span class="badge b-gray">${calcProductStock(p)}</span></div>`).join("") || `<div style="color:var(--text-muted);">-</div>`;
+    document.getElementById("slowMovingList").innerHTML = slow.map(p => `<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;"><span>${esc(p.name)}</span><span class="badge b-gray">${calcProductStock(p)}</span></div>`).join("") || `<div style="color:var(--text-muted);">-</div>`;
   }
 
   // 9. RETURNS & WARRANTY
@@ -2755,35 +3088,157 @@ body.dark .nav-item.active { color: var(--info); }
     const list = state.returns.filter(r => matchShop(r.shop)).slice().reverse();
     document.getElementById("retHistoryList").innerHTML = list.length
       ? list.map(r => `<div style="padding:9px 0;border-bottom:1px solid var(--border);">
-          <strong>${r.billNo}</strong> — ${r.itemName} (${r.type}) <span style="font-size:12px;color:var(--text-muted);">• ${r.date}</span>
+          <strong>${esc(r.billNo)}</strong> — ${esc(r.itemName)} (${esc(r.type)}) <span style="font-size:12px;color:var(--text-muted);">• ${esc(r.date)}</span>
         </div>`).join("")
       : `<div style="color:var(--text-muted);">${state.lang === "bn" ? "কোনো রিটার্ন বা ওয়ারেন্টি ক্লেইম নেই।" : "No return/warranty claims yet."}</div>`;
   }
 
-  // 10. SETTINGS, GUIDE & VERSION
+  // 10. MOBILE DESK (REPAIRS, RECHARGE/SIM/WALLET, EXCHANGE, EMI)
+  function renderMobileDesk() {
+    // A. Repairs
+    const pendingCnt = state.repairs.filter(r => r.status !== "Delivered").length;
+    document.getElementById("repairPendingBadge").textContent = `${pendingCnt} পেন্ডিং`;
+    const repBox = document.getElementById("repairJobList");
+    if (!state.repairs.length) {
+      repBox.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:16px;">কোনো রিপেয়ার জব কার্ড নেই।</div>`;
+    } else {
+      repBox.innerHTML = state.repairs.slice().reverse().map(r => {
+        const dueAmt = Math.max(0, Number(r.totalCharge || 0) - Number(r.advance || 0));
+        const stColor = r.status === "Ready" ? "b-green" : (r.status === "Delivered" ? "b-gray" : "b-amber");
+        return `<div class="card" style="margin-bottom:9px;border-left:4px solid var(--primary-2);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong>${esc(r.jobNo)} — ${esc(r.custName)}</strong> (${esc(r.custPhone)})
+              <div style="font-size:12.5px;color:var(--text-muted);">📱 ${esc(r.model)} • সমস্যা: <strong>${esc(r.issue)}</strong></div>
+              <div style="font-size:11.5px;color:var(--text-muted);">
+                ${r.lockNote ? `🔐 লক: ${esc(r.lockNote)} • ` : ""}${r.simTray ? "SIM ✓ " : ""}${r.sdCard ? "SD ✓ " : ""}${r.serviceCenter ? "🏢 সার্ভিস সেন্টার " : ""}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge ${stColor}">${esc(r.status)}</span>
+              <div style="font-weight:800;margin-top:4px;">চার্জ: ${money(r.totalCharge)}</div>
+              <div style="font-size:11.5px;color:var(--danger);">বাকি: ${money(dueAmt)}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">
+            <select class="select" style="width:155px;min-height:34px;padding:4px 8px;font-size:12.5px;" data-repstatus="${esc(r.id)}">
+              <option value="Received" ${r.status === "Received" ? "selected" : ""}>📥 Received</option>
+              <option value="In Progress" ${r.status === "In Progress" ? "selected" : ""}>🔧 In Progress</option>
+              <option value="Ready" ${r.status === "Ready" ? "selected" : ""}>✅ Ready</option>
+              <option value="Delivered" ${r.status === "Delivered" ? "selected" : ""}>🤝 Delivered</option>
+            </select>
+            <button class="btn btn-wa btn-sm" data-repwa="${esc(r.id)}">💬 WhatsApp আপডেট</button>
+          </div>
+        </div>`;
+      }).join("");
+      repBox.querySelectorAll("[data-repstatus]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const job = state.repairs.find(x => x.id === sel.dataset.repstatus);
+          if (job) { job.status = sel.value; saveState(); renderMobileDesk(); showToast("✓ স্ট্যাটাস আপডেট হয়েছে"); }
+        });
+      });
+      repBox.querySelectorAll("[data-repwa]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const r = state.repairs.find(x => x.id === btn.dataset.repwa);
+          if (!r) return;
+          const dueAmt = Math.max(0, Number(r.totalCharge || 0) - Number(r.advance || 0));
+          const msg = `আসসালামু আলাইকুম ${r.custName}, MS মোবাইল শপ থেকে বলছি। আপনার ${r.model} (${r.jobNo}) ফোনটির অবস্থা: *${r.status}*। বকেয়া চার্জ: ${money(dueAmt)}। ধন্যবাদ।`;
+          const ph = (r.custPhone || "").replace(/\D/g, "");
+          window.open(ph ? `https://wa.me/91${ph.slice(-10)}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+        });
+      });
+    }
+
+    // B. Wallets & Recharges
+    const w = state.wallets || { Jio: 0, Airtel: 0, Vi: 0, BSNL: 0, DTH: 0 };
+    document.getElementById("walletKpis").innerHTML = Object.entries(w).slice(0, 4).map(([op, bal]) => `
+      <div class="kpi-box"><div class="kpi-label">${esc(op)} Wallet</div><div class="kpi-val">${money(bal)}</div></div>
+    `).join("");
+    const rcList = document.getElementById("rechargeLogList");
+    rcList.innerHTML = state.recharges.length
+      ? state.recharges.slice().reverse().slice(0, 15).map(rc => `
+          <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <div><strong>${esc(rc.type)}</strong> • ${esc(rc.number)} <span style="font-size:11.5px;color:var(--text-muted);">(${esc(rc.date)})</span></div>
+            <div><strong>${money(rc.amount)}</strong> <span class="badge b-green">+${money(rc.profit)}</span></div>
+          </div>
+        `).join("")
+      : `<div style="color:var(--text-muted);">আজ এখনো কোনো রিচার্জ বা সিম এন্ট্রি নেই।</div>`;
+
+    // C. Second-Hand Phones
+    const uxBox = document.getElementById("usedPhoneList");
+    uxBox.innerHTML = state.usedPhones.length
+      ? state.usedPhones.slice().reverse().map(u => `
+          <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong>📱 ${esc(u.model)}</strong> (IMEI: ${esc(u.imei)})
+              <div style="font-size:12px;color:var(--text-muted);">বিক্রেতা: ${esc(u.seller)} (${esc(u.phone)}) • ID: ${esc(u.idType)} • ${esc(u.date)}</div>
+            </div>
+            <span class="badge b-amber">কেনা: ${money(u.buyPrice)}</span>
+          </div>
+        `).join("")
+      : `<div style="color:var(--text-muted);">কোনো সেকেন্ড-হ্যান্ড ফোন রেকর্ড নেই।</div>`;
+
+    // D. EMIs
+    const emiBox = document.getElementById("emiList");
+    emiBox.innerHTML = state.emis.length
+      ? state.emis.slice().reverse().map(em => `
+          <div class="card" style="margin-bottom:8px;border-left:4px solid var(--warning);">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div>
+                <strong>${esc(em.custName)}</strong> (${esc(em.custPhone)})
+                <div style="font-size:12px;color:var(--text-muted);">📱 ${esc(em.model)} • ${esc(em.provider)} • কিস্তি তারিখ: <strong>${esc(em.nextDate || "N/A")}</strong></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:800;color:var(--danger);">বাকি: ${money(em.due)}</div>
+                <button class="btn btn-wa btn-sm" style="margin-top:4px;" data-emiwa="${esc(em.id)}">💬 কিস্তি রিমাইন্ডার</button>
+              </div>
+            </div>
+          </div>
+        `).join("")
+      : `<div style="color:var(--text-muted);">কোনো চলমান EMI রেকর্ড নেই।</div>`;
+    emiBox.querySelectorAll("[data-emiwa]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const em = state.emis.find(x => x.id === btn.dataset.emiwa);
+        if (!em) return;
+        const msg = `আসসালামু আলাইকুম ${em.custName}, MS মোবাইল শপ থেকে বলছি। আপনার ${em.model} (${em.provider}) ফোনের কিস্তির (${money(em.due)}) তারিখ ${em.nextDate}। অনুগ্রহ করে সময়মতো পরিশোধ করবেন।`;
+        const ph = (em.custPhone || "").replace(/\D/g, "");
+        window.open(ph ? `https://wa.me/91${ph.slice(-10)}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      });
+    });
+  }
+
+  // 11. SETTINGS, GUIDE & VERSION
   function renderSettings() {
     document.getElementById("setLogoElec").src = state.shops.electric.logo;
+    document.getElementById("setLogoMobile").src = state.shops.mobile.logo;
     document.getElementById("setLogoCloth").src = state.shops.clothing.logo;
+
     document.getElementById("cfgElecName").value = state.shops.electric.nameBn;
     document.getElementById("cfgElecAddr").value = state.shops.electric.address;
     document.getElementById("cfgElecPhone").value = state.shops.electric.phone;
+
+    document.getElementById("cfgMobileName").value = state.shops.mobile.nameBn;
+    document.getElementById("cfgMobileAddr").value = state.shops.mobile.address;
+    document.getElementById("cfgMobilePhone").value = state.shops.mobile.phone;
+
     document.getElementById("cfgClothName").value = state.shops.clothing.nameBn;
     document.getElementById("cfgClothAddr").value = state.shops.clothing.address;
     document.getElementById("cfgClothPhone").value = state.shops.clothing.phone;
+
     document.getElementById("selCurrency").value = state.currency;
     const chk = document.getElementById("chkAppLockOnStart");
     chk.checked = !!state.appLockOnStart;
     document.getElementById("lblAppLockStatus").textContent = chk.checked ? "চালু (ON)" : "বন্ধ (OFF)";
 
     document.getElementById("auditLogList").innerHTML = state.auditLogs.length
-      ? state.auditLogs.map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${a.date}</strong>: ${a.text}</div>`).join("")
+      ? state.auditLogs.map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${esc(a.date)}</strong>: ${esc(a.text)}</div>`).join("")
       : `<div style="color:var(--text-muted);">${state.lang === "bn" ? "কোনো পরিবর্তনের ইতিহাস নেই।" : "No audit logs yet."}</div>`;
 
     const checks = [
       ["c1", "ফ্লাইট মোড অন করে নতুন বিল তৈরি পরীক্ষা"],
-      ["c2", "মালের স্টক যোগ ও ছবি আপলোড পরীক্ষা"],
+      ["c2", "মোবাইল শপের IMEI, ব্যাক কভার, রিপেয়ার জব কার্ড ও রিচার্জ পরীক্ষা"],
       ["c3", "বাকি খাতা ও WhatsApp তাগাদা পরীক্ষা"],
-      ["c4", "লাইট মোড ও ডার্ক মোড (৩ দোকান থিমসহ) পরীক্ষা"],
+      ["c4", "লাইট মোড ও ডার্ক মোড (৪টি শপ ট্যাবসহ) পরীক্ষা"],
       ["c5", "JSON ব্যাকআপ ডাউনলোড ও রিস্টোর পরীক্ষা"]
     ];
     document.getElementById("offlineChecklist").innerHTML = checks.map(([k, lbl]) => `
@@ -2804,8 +3259,10 @@ body.dark .nav-item.active { color: var(--info); }
       counts: {
         products: state.products.length,
         bills: state.bills.length,
-        expenses: state.expenses.length,
-        suppliers: state.suppliers.length
+        repairs: state.repairs.length,
+        recharges: state.recharges.length,
+        usedPhones: state.usedPhones.length,
+        emis: state.emis.length
       }
     }, null, 2);
     updateStorageMeter();
@@ -2822,6 +3279,7 @@ body.dark .nav-item.active { color: var(--info); }
     else if (currentView === "promo") renderPromo();
     else if (currentView === "reports") renderReports();
     else if (currentView === "returns") renderReturns();
+    else if (currentView === "mobile-desk") renderMobileDesk();
     else if (currentView === "settings") renderSettings();
   }
 
@@ -2904,7 +3362,11 @@ body.dark .nav-item.active { color: var(--info); }
         try {
           const parsed = JSON.parse(reader.result);
           state = Object.assign(defaultState(), parsed);
+          if (!state.shops.electric) state.shops.electric = defaultState().shops.electric;
+          if (!state.shops.mobile) state.shops.mobile = defaultState().shops.mobile;
+          if (!state.shops.clothing) state.shops.clothing = defaultState().shops.clothing;
           if (!state.shops.electric.logo) state.shops.electric.logo = LOGO_ELECTRIC;
+          if (!state.shops.mobile.logo) state.shops.mobile.logo = LOGO_MOBILE;
           if (!state.shops.clothing.logo) state.shops.clothing.logo = LOGO_CLOTHING;
           saveState();
           renderAll();
@@ -2926,6 +3388,9 @@ body.dark .nav-item.active { color: var(--info); }
     document.querySelectorAll("#invFilterChips .chip").forEach(ch => {
       ch.addEventListener("click", () => { invFilter = ch.dataset.filter; renderInventory(); });
     });
+    document.querySelectorAll("#invMobileSubFilter .chip").forEach(ch => {
+      ch.addEventListener("click", () => { invMobileSub = ch.dataset.msub; renderInventory(); });
+    });
     document.getElementById("btnScanBarcode").addEventListener("click", () => openBarcodeModal(code => {
       document.getElementById("invSearch").value = code;
       renderInventory();
@@ -2934,12 +3399,18 @@ body.dark .nav-item.active { color: var(--info); }
 
     // POS
     document.getElementById("posSearch").addEventListener("input", renderPos);
+    document.querySelectorAll("#posQuickMobChips .chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.getElementById("posSearch").value = ch.dataset.qsearch;
+        renderPos();
+      });
+    });
     document.getElementById("btnPosScan").addEventListener("click", () => openBarcodeModal(code => {
-      const found = state.products.find(p => p.barcode === code);
+      const found = state.products.find(p => p.barcode === code || p.imei === code);
       if (found) { addToCart(found.id); showToast(`+ ${found.name}`); }
-      else showToast(state.lang === "bn" ? "বারকোড পাওয়া যায়নি" : "Barcode not found");
+      else showToast(state.lang === "bn" ? "বারকোড / IMEI পাওয়া যায়নি" : "Barcode / IMEI not found");
     }));
-    ["posBillDisc", "posBillDiscType", "posPayMethod", "posPaidInput", "posCashGiven"].forEach(id => {
+    ["posBillDisc", "posBillDiscType", "posPayMethod", "posPaidInput", "posCashGiven", "posExchangeVal"].forEach(id => {
       document.getElementById(id).addEventListener("input", updatePosTotals);
       document.getElementById(id).addEventListener("change", updatePosTotals);
     });
@@ -2953,8 +3424,8 @@ body.dark .nav-item.active { color: var(--info); }
     document.getElementById("btnViewHeld").addEventListener("click", () => {
       openModal(state.lang === "bn" ? "হোল্ড করা বিল" : "Held Carts", state.heldCarts.length
         ? state.heldCarts.map(h => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
-            <span>${h.time} (${h.items.length} items)</span>
-            <button class="btn btn-primary btn-sm" data-restoreheld="${h.id}">▶ Restore</button>
+            <span>${esc(h.time)} (${h.items.length} items)</span>
+            <button class="btn btn-primary btn-sm" data-restoreheld="${esc(h.id)}">▶ Restore</button>
           </div>`).join("")
         : `<div style="color:var(--text-muted);">${state.lang === "bn" ? "কোনো হোল্ড বিল নেই" : "No held carts"}</div>`);
       document.querySelectorAll("[data-restoreheld]").forEach(b => {
@@ -3010,7 +3481,7 @@ body.dark .nav-item.active { color: var(--info); }
       saveState(); renderAccounts();
     });
     document.getElementById("btnAddMistri").addEventListener("click", () => {
-      const name = prompt(state.lang === "bn" ? "ইলেকট্রিশিয়ান / মিস্ত্রির নাম:" : "Mistri Name:");
+      const name = prompt(state.lang === "bn" ? "মিস্ত্রি / মোবাইল টেকনিশিয়ানের নাম:" : "Technician / Mistri Name:");
       if (!name) return;
       const phone = prompt(state.lang === "bn" ? "মোবাইল নম্বর:" : "Mobile:") || "";
       state.mistris.push({ id: uid("m"), name, phone, commission: 0 });
@@ -3037,6 +3508,101 @@ body.dark .nav-item.active { color: var(--info); }
       });
       saveState(); renderOrders();
       showToast(state.lang === "bn" ? `${lows.length}টি কম স্টক মাল চেক করা হয়েছে` : `Checked ${lows.length} low-stock items`);
+    });
+
+    // Mobile Desk Tabs & Handlers
+    document.querySelectorAll("#mobDeskTabs .chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll("#mobDeskTabs .chip").forEach(x => x.classList.remove("active"));
+        ch.classList.add("active");
+        document.querySelectorAll(".mob-pane").forEach(p => p.style.display = "none");
+        document.getElementById("mob-" + ch.dataset.mobtab).style.display = "block";
+      });
+    });
+    document.getElementById("btnAddRepairJob").addEventListener("click", () => {
+      const custName = document.getElementById("repCustName").value.trim();
+      const custPhone = document.getElementById("repCustPhone").value.trim();
+      const issue = document.getElementById("repIssue").value.trim();
+      if (!custName || !custPhone || !issue) {
+        showToast("কাস্টমারের নাম, ফোন ও সমস্যার বিবরণ লিখুন!");
+        return;
+      }
+      const jobNo = "JOB-" + String(state.repairs.length + 101);
+      state.repairs.push({
+        id: uid("rep"), jobNo, date: todayStr(), custName, custPhone,
+        model: document.getElementById("repModel").value.trim() || "Mobile",
+        issue, lockNote: document.getElementById("repLockNote").value.trim(),
+        deliveryDate: document.getElementById("repDeliveryDate").value || "",
+        partsCost: Number(document.getElementById("repPartsCost").value || 0),
+        totalCharge: Number(document.getElementById("repTotalCharge").value || 0),
+        advance: Number(document.getElementById("repAdvance").value || 0),
+        simTray: document.getElementById("repChkSim").checked,
+        sdCard: document.getElementById("repChkSd").checked,
+        serviceCenter: document.getElementById("repChkSc").checked,
+        status: "Received"
+      });
+      ["repCustName","repCustPhone","repModel","repIssue","repLockNote"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("repPartsCost").value = "0";
+      document.getElementById("repTotalCharge").value = "0";
+      document.getElementById("repAdvance").value = "0";
+      saveState(); renderMobileDesk();
+      showToast(`✓ জব কার্ড ${jobNo} তৈরি হয়েছে!`);
+    });
+    document.getElementById("btnLoadWallet").addEventListener("click", () => {
+      const op = document.getElementById("walOperator").value;
+      const amt = Number(document.getElementById("walAddAmt").value || 0);
+      if (amt <= 0) return;
+      state.wallets[op] = Number(state.wallets[op] || 0) + amt;
+      document.getElementById("walAddAmt").value = "";
+      saveState(); renderMobileDesk();
+      showToast(`✓ ${op} ওয়ালেটে ${money(amt)} যোগ হয়েছে`);
+    });
+    document.getElementById("btnSaveRecharge").addEventListener("click", () => {
+      const type = document.getElementById("rcType").value;
+      const number = document.getElementById("rcNumber").value.trim() || "Customer";
+      const amount = Number(document.getElementById("rcAmount").value || 0);
+      const profit = Number(document.getElementById("rcProfit").value || 0);
+      if (amount <= 0) return;
+      const opKey = ["Jio", "Airtel", "Vi", "BSNL", "DTH"].find(k => type.startsWith(k));
+      if (opKey && state.wallets[opKey] != null) {
+        state.wallets[opKey] = Math.max(0, Number(state.wallets[opKey]) - amount);
+      }
+      state.recharges.push({ id: uid("rc"), date: todayStr(), type, number, amount, profit });
+      document.getElementById("rcNumber").value = "";
+      document.getElementById("rcAmount").value = "";
+      document.getElementById("rcProfit").value = "";
+      saveState(); renderMobileDesk();
+      showToast("✓ রিচার্জ / সার্ভিস সেভ হয়েছে!");
+    });
+    document.getElementById("btnSaveUsedPhone").addEventListener("click", () => {
+      const model = document.getElementById("uxModel").value.trim();
+      const imei = document.getElementById("uxImei").value.trim();
+      const seller = document.getElementById("uxSeller").value.trim();
+      if (!model || !imei || !seller) { showToast("মডেল, IMEI ও বিক্রেতার নাম লিখুন!"); return; }
+      state.usedPhones.push({
+        id: uid("ux"), date: todayStr(), model, imei, seller,
+        phone: document.getElementById("uxPhone").value.trim(),
+        idType: document.getElementById("uxIdType").value,
+        buyPrice: Number(document.getElementById("uxBuyPrice").value || 0)
+      });
+      ["uxModel","uxImei","uxSeller","uxPhone","uxBuyPrice"].forEach(id => document.getElementById(id).value = "");
+      saveState(); renderMobileDesk();
+      showToast("✓ সেকেন্ড-হ্যান্ড ফোন রেকর্ড হয়েছে!");
+    });
+    document.getElementById("btnSaveEmi").addEventListener("click", () => {
+      const custName = document.getElementById("emiCustName").value.trim();
+      const custPhone = document.getElementById("emiCustPhone").value.trim();
+      if (!custName || !custPhone) { showToast("কাস্টমারের নাম ও মোবাইল দিন!"); return; }
+      state.emis.push({
+        id: uid("emi"), custName, custPhone,
+        model: document.getElementById("emiModel").value.trim() || "Smartphone",
+        provider: document.getElementById("emiProvider").value,
+        due: Number(document.getElementById("emiTotalDue").value || 0),
+        nextDate: document.getElementById("emiNextDate").value || ""
+      });
+      ["emiCustName","emiCustPhone","emiModel","emiTotalDue"].forEach(id => document.getElementById(id).value = "");
+      saveState(); renderMobileDesk();
+      showToast("✓ EMI রেকর্ড সেভ হয়েছে!");
     });
 
     // Promo Studio
@@ -3118,10 +3684,10 @@ body.dark .nav-item.active { color: var(--info); }
         return;
       }
       res.innerHTML = `<div class="card" style="margin:0;">
-        <strong>${b.billNo}</strong> — ${b.customerName} (${b.date})
+        <strong>${esc(b.billNo)}</strong> — ${esc(b.customerName)} (${esc(b.date)})
         ${b.items.map(it => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--border);margin-top:6px;">
-          <span>${it.name} × ${it.qty}</span>
-          <button class="btn btn-warning btn-sm" data-claimitem="${b.id}|${it.name}">🔄 Return / Warranty</button>
+          <span>${esc(it.name)} × ${it.qty}</span>
+          <button class="btn btn-warning btn-sm" data-claimitem="${esc(b.id)}|${esc(it.name)}">🔄 Return / Warranty</button>
         </div>`).join("")}
       </div>`;
       res.querySelectorAll("[data-claimitem]").forEach(btn => {
@@ -3162,6 +3728,9 @@ body.dark .nav-item.active { color: var(--info); }
     document.getElementById("inpLogoElec").addEventListener("change", (e) => {
       if (e.target.files[0]) compressImageFile(e.target.files[0], 220, 0.88, url => { state.shops.electric.logo = url; saveState(); renderAll(); });
     });
+    document.getElementById("inpLogoMobile").addEventListener("change", (e) => {
+      if (e.target.files[0]) compressImageFile(e.target.files[0], 220, 0.88, url => { state.shops.mobile.logo = url; saveState(); renderAll(); });
+    });
     document.getElementById("inpLogoCloth").addEventListener("change", (e) => {
       if (e.target.files[0]) compressImageFile(e.target.files[0], 220, 0.88, url => { state.shops.clothing.logo = url; saveState(); renderAll(); });
     });
@@ -3169,11 +3738,16 @@ body.dark .nav-item.active { color: var(--info); }
       state.shops.electric.nameBn = document.getElementById("cfgElecName").value.trim() || state.shops.electric.nameBn;
       state.shops.electric.address = document.getElementById("cfgElecAddr").value.trim();
       state.shops.electric.phone = document.getElementById("cfgElecPhone").value.trim();
+
+      state.shops.mobile.nameBn = document.getElementById("cfgMobileName").value.trim() || state.shops.mobile.nameBn;
+      state.shops.mobile.address = document.getElementById("cfgMobileAddr").value.trim();
+      state.shops.mobile.phone = document.getElementById("cfgMobilePhone").value.trim();
+
       state.shops.clothing.nameBn = document.getElementById("cfgClothName").value.trim() || state.shops.clothing.nameBn;
       state.shops.clothing.address = document.getElementById("cfgClothAddr").value.trim();
       state.shops.clothing.phone = document.getElementById("cfgClothPhone").value.trim();
       saveState(); renderAll();
-      showToast(state.lang === "bn" ? "✓ দোকানের তথ্য সেভ হয়েছে!" : "✓ Shop settings saved!");
+      showToast(state.lang === "bn" ? "✓ ৩টি দোকানের তথ্য সেভ হয়েছে!" : "✓ All 3 shop settings saved!");
     });
   }
 
@@ -3188,7 +3762,11 @@ body.dark .nav-item.active { color: var(--info); }
     if (loaded) {
       state = Object.assign(defaultState(), loaded);
       state.appVersion = APP_VERSION;
+      if (!state.shops.electric) state.shops.electric = defaultState().shops.electric;
+      if (!state.shops.mobile) state.shops.mobile = defaultState().shops.mobile;
+      if (!state.shops.clothing) state.shops.clothing = defaultState().shops.clothing;
       if (!state.shops.electric.logo) state.shops.electric.logo = LOGO_ELECTRIC;
+      if (!state.shops.mobile.logo) state.shops.mobile.logo = LOGO_MOBILE;
       if (!state.shops.clothing.logo) state.shops.clothing.logo = LOGO_CLOTHING;
     } else {
       await AppStorage.save(state);

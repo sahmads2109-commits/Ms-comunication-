@@ -1,4 +1,4 @@
-const CACHE_NAME = "ms-comm-v2.0";
+const CACHE_NAME = "ms-comm-v2.1";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-electric.png", "./icon-clothing.png"];
 
 self.addEventListener("install", (e) => {
